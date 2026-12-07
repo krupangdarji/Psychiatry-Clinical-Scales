@@ -121,8 +121,8 @@ export default function App() {
           totalScore += opt.score;
         }
 
-        // For MMSE/MoCA/ACE-III (higher = better), flag items where score < max option score
-        const isReverseCognition = ['mmse', 'moca', 'ace3'].includes(activeScale.id);
+        // For MMSE/HMSE/MoCA/ACE-III (higher = better), flag items where score < max option score
+        const isReverseCognition = ['mmse', 'hmse', 'moca', 'ace3'].includes(activeScale.id);
         const maxOptScore = item.options[item.options.length - 1]?.score ?? 0;
 
         const isPositive = isReverseCognition
@@ -210,7 +210,7 @@ export default function App() {
       year: 'numeric',
     });
 
-    const isReverseCognition = ['mmse', 'moca', 'ace3'].includes(activeScale.id);
+    const isReverseCognition = ['mmse', 'hmse', 'moca', 'ace3'].includes(activeScale.id);
 
     const lines = [
       `PSYCHIATRIC RATING SCALE ASSESSMENT (${dateStr})`,

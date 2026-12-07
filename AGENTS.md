@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep built-in clinical scale definitions in `src/scalesData.js` and render them through `src/App.jsx`; this preserves the supplied bilingual content in one catalog.
+- Higher-is-better cognitive scales must use deficit scoring in both assessment findings and EMR notes so full-credit answers are not flagged as symptoms.

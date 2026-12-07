@@ -1000,4 +1000,250 @@ export const DEFAULT_SCALES = [
       { min: 116, max: 210, level: 'Severely Ill', gu: 'અતિશય ગંભીર સાયકોસિસ', color: 'red', advice: 'Severe acute psychosis; strongly consider IPD admission.' },
     ],
   },
+// ==========================================================================
+  // NEW: MADRS (Montgomery-Åsberg Depression Rating Scale - 10 Items, 0-60)
+  // ==========================================================================
+  {
+    id: 'madrs',
+    code: 'MADRS-10',
+    name: 'Montgomery-Åsberg Depression Rating Scale (MADRS)',
+    guName: 'મોન્ટગોમરી-આસબર્ગ ડિપ્રેશન રેટિંગ સ્કેલ (MADRS)',
+    category: 'Mood & Depression',
+    guCategory: 'મૂડ અને ડિપ્રેશન',
+    maxScore: 60,
+    instruction:
+      'Rate each of the 10 items from 0 to 6 based on clinical interview (0, 2, 4, 6 are defined anchor points; 1, 3, 5 are intermediate steps).',
+    guInstruction:
+      'ક્લિનિકલ ઇન્ટરવ્યૂ મુજબ નીચેના ૧૦ લક્ષણોને ૦ થી ૬ સુધી રેટ કરો.',
+    items: [
+      {
+        q: '1. Apparent Sadness (Reflected in speech, facial expression, and posture)',
+        gu: 'દેખીતી ઉદાસી (વાણી, ચહેરાના હાવભાવ અને મુદ્રા પરથી દેખાતી ઉદાસી)',
+        options: [
+          { label: '0 - No sadness', gu: 'કોઈ ઉદાસી નથી', score: 0 },
+          { label: '1 - Slight / fleeting low spirits', gu: 'ખૂબ હળવી ઉદાસી', score: 1 },
+          { label: '2 - Looks dispirited but brightens up without difficulty', gu: 'ઉદાસ દેખાય પણ સહેલાઈથી ખુશ થઈ જાય', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ-હળવી ઉદાસી', score: 3 },
+          { label: '4 - Appears sad and unhappy most of the time', gu: 'મોટાભાગનો સમય ઉદાસ અને નાખુશ દેખાય', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર ઉદાસી', score: 5 },
+          { label: '6 - Looks miserable all the time; extremely despondent', gu: 'હંમેશા અત્યંત દુઃખી અને નિરાશ દેખાય', score: 6 },
+        ],
+      },
+      {
+        q: '2. Reported Sadness (Subjective depressed mood, low spirits, hopelessness)',
+        gu: 'દર્દી દ્વારા જણાવાયેલી ઉદાસી (મનમાં ઉદાસી અને નિરાશાની લાગણી)',
+        options: [
+          { label: '0 - Occasional sadness in keeping with circumstances', gu: 'પરિસ્થિતિ મુજબ ક્યારેક ઉદાસી', score: 0 },
+          { label: '1 - Slight subjective low mood', gu: 'ખૂબ હળવી ઉદાસી', score: 1 },
+          { label: '2 - Sad or low but brightens up without difficulty', gu: 'ઉદાસ રહે પણ સહેલાઈથી સારું થઈ જાય', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ-હળવી ઉદાસી', score: 3 },
+          { label: '4 - Pervasive sadness/gloominess; still influenced by circumstances', gu: 'સતત ઉદાસી, પણ સારા પ્રસંગે થોડો ફેર પડે', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર નિરાશા', score: 5 },
+          { label: '6 - Continuous or unvarying sadness, misery, or despondency', gu: 'સતત અને અવિરત ઉદાસી અને હતાશા', score: 6 },
+        ],
+      },
+      {
+        q: '3. Inner Tension (Ill-defined discomfort, edginess, inner turmoil, dread/panic)',
+        gu: 'આંતરિક તણાવ અને ગભરામણ',
+        options: [
+          { label: '0 - Placid; only fleeting inner tension', gu: 'શાંત, કોઈ તણાવ નથી', score: 0 },
+          { label: '1 - Minimal edginess', gu: 'ખૂબ હળવી અકળામણ', score: 1 },
+          { label: '2 - Occasional feelings of edginess and ill-defined discomfort', gu: 'ક્યારેક અકળામણ અને બેચેની લાગવી', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ તણાવ', score: 3 },
+          { label: '4 - Continuous inner tension or intermittent panic', gu: 'સતત આંતરિક તણાવ કે ક્યારેક ગભરાટ', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર ગભરાટ', score: 5 },
+          { label: '6 - Unrelenting dread or anguish; overwhelming panic', gu: 'અસહ્ય ભય, પીડા અને તીવ્ર ગભરાટ', score: 6 },
+        ],
+      },
+      {
+        q: '4. Reduced Sleep (Reduced duration or depth of sleep compared to normal)',
+        gu: 'ઊંઘમાં ઘટાડો',
+        options: [
+          { label: '0 - Sleeps as normal', gu: 'સામાન્ય ઊંઘ આવે છે', score: 0 },
+          { label: '1 - Minimal sleep disturbance', gu: 'ખૂબ હળવી તકલીફ', score: 1 },
+          { label: '2 - Slight difficulty dropping off or slightly reduced/light sleep', gu: 'ઊંઘ આવવામાં થોડી વાર લાગે કે હળવી ઊંઘ આવે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ અનિદ્રા', score: 3 },
+          { label: '4 - Sleep reduced or broken by at least 2 hours', gu: 'ઊંઘમાં ઓછામાં ઓછા ૨ કલાકનો ઘટાડો કે તૂટક ઊંઘ', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર અનિદ્રા', score: 5 },
+          { label: '6 - Less than 2 or 3 hours sleep total', gu: 'આખી રાતમાં કુલ ૨-૩ કલાકથી પણ ઓછી ઊંઘ', score: 6 },
+        ],
+      },
+      {
+        q: '5. Reduced Appetite (Loss of desire for food or need to force oneself to eat)',
+        gu: 'ભૂખમાં ઘટાડો',
+        options: [
+          { label: '0 - Normal or increased appetite', gu: 'સામાન્ય કે વધુ ભૂખ લાગે છે', score: 0 },
+          { label: '1 - Minimal decrease in appetite', gu: 'ખૂબ હળવો ઘટાડો', score: 1 },
+          { label: '2 - Slightly reduced appetite', gu: 'ભૂખ થોડી ઓછી લાગે છે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ ઘટાડો', score: 3 },
+          { label: '4 - No appetite; food is tasteless', gu: 'બિલકુલ ભૂખ નથી લાગતી, ખોરાક સ્વાદહીન લાગે છે', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર અરુચિ', score: 5 },
+          { label: '6 - Needs persuasion to eat at all', gu: 'ખવડાવવા માટે ખૂબ આગ્રહ કરવો પડે છે', score: 6 },
+        ],
+      },
+      {
+        q: '6. Concentration Difficulties (Difficulties collecting thoughts, reading, conversing)',
+        gu: 'ધ્યાન કેન્દ્રિત કરવામાં મુશ્કેલી',
+        options: [
+          { label: '0 - No difficulties in concentrating', gu: 'ધ્યાન કેન્દ્રિત કરવામાં કોઈ તકલીફ નથી', score: 0 },
+          { label: '1 - Minimal distractibility', gu: 'ખૂબ હળવી તકલીફ', score: 1 },
+          { label: '2 - Occasional difficulties in collecting thoughts', gu: 'ક્યારેક વિચારો એકત્ર કરવામાં તકલીફ પડે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ તકલીફ', score: 3 },
+          { label: '4 - Difficulties reducing ability to read or hold conversation', gu: 'વાંચવામાં કે વાતચીત ટકાવી રાખવામાં મુશ્કેલી પડે', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર તકલીફ', score: 5 },
+          { label: '6 - Unable to read or converse without great difficulty', gu: 'ખૂબ જ મુશ્કેલી વગર વાંચી કે વાત કરી ન શકે', score: 6 },
+        ],
+      },
+      {
+        q: '7. Lassitude (Difficulty getting started or slowness in initiating routine activities)',
+        gu: 'સુસ્તી અને કામ શરૂ કરવામાં આળસ/મુશ્કેલી',
+        options: [
+          { label: '0 - Hardly any difficulty getting started; no sluggishness', gu: 'કામ શરૂ કરવામાં કોઈ તકલીફ નથી', score: 0 },
+          { label: '1 - Minimal sluggishness', gu: 'ખૂબ હળવી સુસ્તી', score: 1 },
+          { label: '2 - Difficulties in starting activities', gu: 'કામ શરૂ કરવામાં મુશ્કેલી પડે છે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ સુસ્તી', score: 3 },
+          { label: '4 - Difficulties starting simple routine activities; done with effort', gu: 'રોજિંદા સામાન્ય કામ પણ પરાણે કરવા પડે છે', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર નિષ્ક્રિયતા', score: 5 },
+          { label: '6 - Complete lassitude; unable to do anything without help', gu: 'સંપૂર્ણ સુસ્તી, મદદ વગર કશું જ ન કરી શકે', score: 6 },
+        ],
+      },
+      {
+        q: '8. Inability to Feel (Reduced interest in surroundings or ability to feel emotion)',
+        gu: 'લાગણીઓ અનુભવવામાં અસમર્થતા / રસનો અભાવ',
+        options: [
+          { label: '0 - Normal interest in surroundings and other people', gu: 'આસપાસની બાબતો અને લોકોમાં સામાન્ય રસ', score: 0 },
+          { label: '1 - Minimal reduction in enjoyment', gu: 'ખૂબ હળવો ઘટાડો', score: 1 },
+          { label: '2 - Reduced ability to enjoy usual interests', gu: 'રોજિંદા શોખમાં આનંદ ઓછો આવે છે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ રસનો અભાવ', score: 3 },
+          { label: '4 - Loss of interest in surroundings; loss of feelings for friends', gu: 'મિત્રો અને આસપાસની દુનિયા પ્રત્યે લાગણી ઓછી થઈ જવી', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર ભાવશૂન્યતા', score: 5 },
+          { label: '6 - Emotionally paralyzed; failure to feel for close relatives', gu: 'લાગણીશૂન્ય થઈ જવું, નજીકના સગા પ્રત્યે પણ કોઈ ભાવ નહીં', score: 6 },
+        ],
+      },
+      {
+        q: '9. Pessimistic Thoughts (Guilt, inferiority, self-reproach, remorse, ruin)',
+        gu: 'નિરાશાવાદી વિચારો (અપરાધભાવ, લઘુતાગ્રંથિ, બરબાદીના વિચારો)',
+        options: [
+          { label: '0 - No pessimistic thoughts', gu: 'કોઈ નિરાશાવાદી વિચાર નથી', score: 0 },
+          { label: '1 - Minimal self-doubt', gu: 'ખૂબ હળવી શંકા', score: 1 },
+          { label: '2 - Fluctuating ideas of failure, self-reproach, self-depreciation', gu: 'ક્યારેક નિષ્ફળતા અને પોતાની જાતને દોષ દેવાના વિચારો', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ નિરાશાવાદી વિચારો', score: 3 },
+          { label: '4 - Persistent self-accusations; increasingly pessimistic about future', gu: 'સતત આત્મ-દોષારોપણ અને ભવિષ્ય પ્રત્યે નિરાશા', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'તીવ્ર અપરાધભાવ', score: 5 },
+          { label: '6 - Delusions of ruin, remorse, or unshakable self-accusations', gu: 'સર્વનાશ અને અક્ષમ્ય પાપનો દ્રઢ ભ્રમ', score: 6 },
+        ],
+      },
+      {
+        q: '10. Suicidal Thoughts (Feeling life is not worth living, death wishes, plans)',
+        gu: 'આત્મહત્યાના વિચારો',
+        options: [
+          { label: '0 - Enjoys life or takes it as it comes', gu: 'જીવન સામાન્ય રીતે જીવે છે', score: 0 },
+          { label: '1 - Minimal weariness', gu: 'ખૂબ હળવો કંટાળો', score: 1 },
+          { label: '2 - Weary of life; only fleeting suicidal thoughts', gu: 'જીવનથી કંટાળો, ક્યારેક ક્ષણિક મરવાના વિચાર આવે', score: 2 },
+          { label: '3 - Between 2 and 4', gu: 'મધ્યમ જોખમ', score: 3 },
+          { label: '4 - Probably better off dead; suicidal thoughts common without plans', gu: 'મરી જવું સારું તેવા વિચારો વારંવાર આવે (યોજના વગર)', score: 4 },
+          { label: '5 - Between 4 and 6', gu: 'ઉચ્ચ જોખમ', score: 5 },
+          { label: '6 - Explicit plans for suicide; active preparations', gu: 'આત્મહત્યાની સ્પષ્ટ યોજના અને તૈયારી', score: 6 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 0, max: 6, level: 'Normal / Symptom Absent (0–6)', gu: 'સામાન્ય / કાબૂમાં', color: 'emerald', advice: 'Within normal range / remission.' },
+      { min: 7, max: 19, level: 'Mild Depression (7–19)', gu: 'હળવું ડિપ્રેશન', color: 'yellow', advice: 'Mild depressive symptoms; psychoeducation, CBT & regular follow-up.' },
+      { min: 20, max: 34, level: 'Moderate Depression (20–34)', gu: 'મધ્યમ ડિપ્રેશન', color: 'amber', advice: 'Moderate depression; initiate/optimize antidepressant + psychotherapy.' },
+      { min: 35, max: 60, level: 'Severe Depression (>34)', gu: 'ગંભીર ડિપ્રેશન', color: 'red', advice: 'Severe depression; assess suicide risk (Item 10) & consider IPD / ECT.' },
+    ],
+  },
+
+  // ==========================================================================
+  // NEW: HMSE (Hindi Mini-Mental State Examination - Tiwari et al., 30 Points)
+  // ==========================================================================
+  {
+    id: 'hmse',
+    code: 'HMSE-30',
+    name: 'Hindi Mini-Mental State Examination (HMSE)',
+    guName: 'હિન્દી સંક્ષિપ્ત માનસિક અવસ્થા પરીક્ષા (HMSE-30)',
+    category: 'Cognition & Dementia',
+    guCategory: 'યાદશક્તિ અને ડિમેન્શિયા',
+    maxScore: 30,
+    instruction:
+      'Indian validated Hindi MMSE (Tiwari et al.). Cutoff ≤ 23 indicates cognitive impairment. Higher score = better cognition.',
+    guInstruction:
+      'ભારતીય વસ્તી માટે પ્રમાણિત હિન્દી MMSE. ૨૩ કે તેથી ઓછો સ્કોર યાદશક્તિની નબળાઈ દર્શાવે છે.',
+    items: [
+      {
+        q: '1. अवस्थिति, भिज्ञता - समय (Orientation to Time: साल, मौसम, महीना, तारीख, दिन - 5 pts)',
+        gu: 'સમયનું ભાન (વર્ષ, ઋતુ, મહિનો, તારીખ, વાર)',
+        options: [0, 1, 2, 3, 4, 5].map((n) => ({ label: `${n} / 5 सही`, gu: `૫ માંથી ${n} સાચા`, score: n })),
+      },
+      {
+        q: '2. अवस्थिति, भिज्ञता - स्थान (Orientation to Place: जगह, अस्पताल/मोहल्ला, राज्य, देश, शहर/जिला - 5 pts)',
+        gu: 'સ્થળનું ભાન (જગ્યા, હોસ્પિટલ/મહોલ્લો, રાજ્ય, દેશ, શહેર/જિલ્લો)',
+        options: [0, 1, 2, 3, 4, 5].map((n) => ({ label: `${n} / 5 सही`, gu: `૫ માંથી ${n} સાચા`, score: n })),
+      },
+      {
+        q: '3. पंजीयन (Registration: आम, कुर्सी, सिक्का - 3 pts)',
+        gu: 'નોંધણી (૩ શબ્દો તરત બોલી બતાવવા: આમ/કેરી, ખુરશી, સિક્કો)',
+        options: [0, 1, 2, 3].map((n) => ({ label: `${n} / 3 सही`, gu: `૩ માંથી ${n} બોલ્યા`, score: n })),
+      },
+      {
+        q: '4. ध्यान एवं परिकलन (Attention & Calculation: 100 में से 7 घटाएं या "जलकमल" उल्टा बोलें - 5 pts)',
+        gu: 'ધ્યાન અને ગણતરી (૧૦૦ માંથી ૭ બાદ કરવા: ૯૩, ૮૬, ૭૯, ૭૨, ૬૫)',
+        options: [0, 1, 2, 3, 4, 5].map((n) => ({ label: `${n} / 5 सही`, gu: `૫ માંથી ${n} સાચા`, score: n })),
+      },
+      {
+        q: '5. प्रत्याह्वान (Recall: पहले बताए गए 3 शब्द - आम, कुर्सी, सिक्का - 3 pts)',
+        gu: 'થોડીવાર પછી ૩ શબ્દો ફરી યાદ કરીને કહેવા',
+        options: [0, 1, 2, 3].map((n) => ({ label: `${n} / 3 सही`, gu: `૩ માંથી ${n} યાદ આવ્યા`, score: n })),
+      },
+      {
+        q: '6. नामकरण (Naming: कलाई घड़ी और पेन्सिल/पेन दिखाकर पूछें - 2 pts)',
+        gu: 'વસ્તુઓની ઓળખ (હાથઘડિયાળ અને પેન/પેન્સિલ ઓળખવી)',
+        options: [0, 1, 2].map((n) => ({ label: `${n} / 2 सही`, gu: `૨ માંથી ${n} ઓળખ્યા`, score: n })),
+      },
+      {
+        q: '7. पुनरावृत्ति (Repetition: "कोई अगर मगर नहीं" दोहराएं - 1 pt)',
+        gu: 'વાક્યનું પુનરાવર્તન ("કોઈ અગર મગર નહીં" બોલવું)',
+        options: [
+          { label: '0 - गलत (Incorrect)', gu: 'ખોટું', score: 0 },
+          { label: '1 - सही (Correct)', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '8. आदेश पालन (3-Stage Command: दाहिने हाथ में लें, आधा मोड़ें, फर्श पर रखें - 3 pts)',
+        gu: '૩ તબક્કાના આદેશનું પાલન (જમણા હાથમાં લો, અડધો વાળો, જમીન પર મૂકો)',
+        options: [0, 1, 2, 3].map((n) => ({ label: `${n} / 3 सही`, gu: `૩ માંથી ${n} સૂચના પાળી`, score: n })),
+      },
+      {
+        q: '9. पढ़ना (Reading: "अपनी आँखें बन्द करें" पढ़कर करें - 1 pt)',
+        gu: 'વાંચીને અમલ કરવો ("તમારી આંખો બંધ કરો")',
+        options: [
+          { label: '0 - गलत (Incorrect)', gu: 'ખોટું', score: 0 },
+          { label: '1 - सही (Correct)', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '10. लिखना (Writing: संज्ञा, क्रिया एवं विशेषण वाला एक पूर्ण वाक्य लिखें - 1 pt)',
+        gu: 'કોઈ એક સંપૂર્ણ અર્થપૂર્ણ વાક્ય લખવું',
+        options: [
+          { label: '0 - गलत (Incorrect)', gu: 'ખોટું', score: 0 },
+          { label: '1 - सही (Correct)', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '11. नकल करना (Copying: दिए गए चित्र की हूबहू नकल बनाएं - 1 pt)',
+        gu: 'આપેલ આકૃતિની નકલ કરવી',
+        options: [
+          { label: '0 - गलत (Incorrect)', gu: 'ખોટું', score: 0 },
+          { label: '1 - सही (Correct)', gu: 'સાચું', score: 1 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 24, max: 30, level: 'Normal Cognition (>23)', gu: 'સામાન્ય યાદશક્તિ', color: 'emerald', advice: 'No cognitive impairment on HMSE.' },
+      { min: 18, max: 23, level: 'Mild Cognitive Impairment (≤23)', gu: 'હળવી યાદશક્તિની નબળાઈ', color: 'amber', advice: 'At or below cutoff (≤23); evaluate reversible causes (B12, TSH, depression).' },
+      { min: 10, max: 17, level: 'Moderate Cognitive Impairment (10–17)', gu: 'મધ્યમ ડિમેન્શિયા', color: 'orange', advice: 'Moderate dementia; consider cognitive enhancers & caregiver counseling.' },
+      { min: 0, max: 9, level: 'Severe Cognitive Impairment (<10)', gu: 'ગંભીર ડિમેન્શિયા', color: 'red', advice: 'Severe dementia; safety supervision & ADL support.' },
+    ],
+  },
 ];

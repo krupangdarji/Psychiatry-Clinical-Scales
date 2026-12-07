@@ -5,6 +5,52 @@ import { DEFAULT_SCALES } from "@/scalesData";
 // The scale list is what the OPD/Ward screen offers, so a scale that is missing or
 // half-entered shows up here as a failed assertion.
 describe("DEFAULT_SCALES", () => {
+  it("offers MADRS-10 with ten items scored 0–6 and a maximum of 60", () => {
+    const scale = DEFAULT_SCALES.find((s: any) => s.id === "madrs");
+    expect(scale).toBeDefined();
+    expect(scale.code).toBe("MADRS-10");
+    expect(scale.maxScore).toBe(60);
+    expect(scale.items).toHaveLength(10);
+    for (const item of scale.items) {
+      expect(item.options.map((o: any) => o.score)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    }
+  });
+
+  it("offers HMSE-30 with eleven domains totaling 30 points", () => {
+    const scale = DEFAULT_SCALES.find((s: any) => s.id === "hmse");
+    expect(scale).toBeDefined();
+    expect(scale.code).toBe("HMSE-30");
+    expect(scale.maxScore).toBe(30);
+    expect(scale.items).toHaveLength(11);
+    const maxima = scale.items.map((item: any) => Math.max(...item.options.map((o: any) => o.score)));
+    expect(maxima).toEqual([5, 5, 3, 5, 3, 2, 1, 3, 1, 1, 1]);
+    expect(maxima.reduce((sum: number, n: number) => sum + n, 0)).toBe(30);
+  });
+
+  it.each([
+    ["madrs", 0, "Normal / Symptom Absent (0–6)"],
+    ["madrs", 6, "Normal / Symptom Absent (0–6)"],
+    ["madrs", 7, "Mild Depression (7–19)"],
+    ["madrs", 19, "Mild Depression (7–19)"],
+    ["madrs", 20, "Moderate Depression (20–34)"],
+    ["madrs", 34, "Moderate Depression (20–34)"],
+    ["madrs", 35, "Severe Depression (>34)"],
+    ["madrs", 60, "Severe Depression (>34)"],
+    ["hmse", 0, "Severe Cognitive Impairment (<10)"],
+    ["hmse", 9, "Severe Cognitive Impairment (<10)"],
+    ["hmse", 10, "Moderate Cognitive Impairment (10–17)"],
+    ["hmse", 17, "Moderate Cognitive Impairment (10–17)"],
+    ["hmse", 18, "Mild Cognitive Impairment (≤23)"],
+    ["hmse", 23, "Mild Cognitive Impairment (≤23)"],
+    ["hmse", 24, "Normal Cognition (>23)"],
+    ["hmse", 30, "Normal Cognition (>23)"],
+  ])("interprets %s at %i using the supplied thresholds", (id, score, level) => {
+    const scale = DEFAULT_SCALES.find((s: any) => s.id === id);
+    const matches = scale.interpretations.filter((i: any) => score >= i.min && score <= i.max);
+    expect(matches).toHaveLength(1);
+    expect(matches[0].level).toBe(level);
+  });
+
   it("offers PANSS-30 with all 30 items rated 1-7", () => {
     const panss = DEFAULT_SCALES.find((s: any) => s.id === "panss");
 
