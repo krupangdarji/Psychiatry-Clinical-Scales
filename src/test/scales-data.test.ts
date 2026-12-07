@@ -80,3 +80,13 @@ describe("NICHQ Vanderbilt scales", () => {
     expect(scale.items).toHaveLength(n);
   });
 });
+
+describe("Y-BOCS", () => {
+  it("counts only items 1-5 and 6-10 toward a 40-point total", () => {
+    const s = DEFAULT_SCALES.find((x: any) => x.id === "ybocs_full");
+    expect(s.items).toHaveLength(21);
+    const counted = s.items.filter((i: any) => !i.excludeFromTotal);
+    expect(counted).toHaveLength(10);
+    expect(counted.reduce((n: number, i: any) => n + Math.max(...i.options.map((o: any) => o.score)), 0)).toBe(40);
+  });
+});

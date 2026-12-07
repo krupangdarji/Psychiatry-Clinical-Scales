@@ -2830,4 +2830,285 @@ export const DEFAULT_SCALES = [
       },
     ],
   },
+// ==========================================================================
+  // Y-BOCS (Yale-Brown Obsessive Compulsive Scale - Complete 21-Item Interview)
+  // ==========================================================================
+  {
+    id: 'ybocs_full',
+    code: 'Y-BOCS',
+    name: 'Yale-Brown Obsessive Compulsive Scale (Full 19-Item + 1b/6b)',
+    guName: 'યેલ-બ્રાઉન ઓબ્સેસિવ કમ્પલ્સિવ સ્કેલ (સંપૂર્ણ Y-BOCS)',
+    category: 'Anxiety & OCD',
+    guCategory: 'ચિંતા અને ઓસીડી',
+    maxScore: 40,
+    instruction:
+      'Total Y-BOCS Score (0–40) = Sum of Items 1–5 (Obsessions, 0–20) + Items 6–10 (Compulsions, 0–20). Items 1b, 6b, and 11–19 are investigational/clinical rating items automatically excluded from the 0–40 total.',
+    guInstruction:
+      'કુલ સ્કોર (૦–૪૦) = પ્રશ્ન ૧–૫ (વિચારો, ૦–૨૦) + પ્રશ્ન ૬–૧૦ (ક્રિયાઓ, ૦–૨૦). પ્રશ્ન 1b, 6b અને ૧૧–૧૯ વધારાની ક્લિનિકલ માહિતી માટે છે (કુલ ૪૦ સ્કોરમાં ઉમેરાતા નથી).',
+    subscaleConfig: [
+      { label: 'Obsession Subtotal (Q1–5)', gu: 'વિચારોનો સ્કોર (૧–૫)', start: 0, end: 4, max: 20 },
+      { label: 'Compulsion Subtotal (Q6–10)', gu: 'ક્રિયાઓનો સ્કોર (૬–૧૦)', start: 6, end: 10, max: 20 },
+    ],
+    items: [
+      // CORE OBSESSIONS (1 - 5) -> Indices 0 to 4
+      {
+        q: '1. Time Occupied by Obsessive Thoughts',
+        gu: 'અનિચ્છનીય વિચારો (Obsessions) માં જતો સમય',
+        options: [
+          { label: 'None', gu: 'બિલકુલ નહીં', score: 0 },
+          { label: 'Mild (< 1 hr/day or occasional intrusion)', gu: 'હળવું (દિવસમાં ૧ કલાકથી ઓછું)', score: 1 },
+          { label: 'Moderate (1 to 3 hrs/day or frequent intrusion)', gu: 'મધ્યમ (દિવસમાં ૧ થી ૩ કલાક)', score: 2 },
+          { label: 'Severe (> 3 and up to 8 hrs/day or very frequent)', gu: 'ગંભીર (દિવસમાં ૩ થી ૮ કલાક)', score: 3 },
+          { label: 'Extreme (> 8 hrs/day or near constant intrusion)', gu: 'અતિશય ગંભીર (૮ કલાકથી વધુ / સતત)', score: 4 },
+        ],
+      },
+      {
+        q: '2. Interference Due to Obsessive Thoughts',
+        gu: 'વિચારોને કારણે સામાજિક કે કામકાજમાં પડતી અડચણ',
+        options: [
+          { label: 'None', gu: 'કોઈ અડચણ નહીં', score: 0 },
+          { label: 'Mild (slight interference, overall performance not impaired)', gu: 'હળવી અડચણ, કામકાજ ચાલુ રહે છે', score: 1 },
+          { label: 'Moderate (definite interference, but still manageable)', gu: 'મધ્યમ અડચણ, મુશ્કેલીથી કામ થાય છે', score: 2 },
+          { label: 'Severe (causes substantial impairment in performance)', gu: 'ગંભીર અડચણ, કામકાજમાં મોટું નુકસાન', score: 3 },
+          { label: 'Extreme (incapacitating)', gu: 'અતિશય ગંભીર, કશું જ કામ ન થઈ શકે', score: 4 },
+        ],
+      },
+      {
+        q: '3. Distress Associated with Obsessive Thoughts',
+        gu: 'વિચારોને કારણે થતી માનસિક બેચેની / ગભરાટ',
+        options: [
+          { label: 'None', gu: 'નથી', score: 0 },
+          { label: 'Mild (not too disturbing)', gu: 'હળવી બેચેની', score: 1 },
+          { label: 'Moderate (disturbing, but still manageable)', gu: 'મધ્યમ ગભરાટ, સહન કરી શકાય તેવો', score: 2 },
+          { label: 'Severe (very disturbing)', gu: 'તીવ્ર અને ખૂબ પરેશાન કરતો ગભરાટ', score: 3 },
+          { label: 'Extreme (near constant and disabling distress)', gu: 'અસહ્ય અને સતત ગભરાટ', score: 4 },
+        ],
+      },
+      {
+        q: '4. Resistance Against Obsessions',
+        gu: 'અનિચ્છનીય વિચારોને રોકવાનો પ્રયત્ન',
+        options: [
+          { label: 'Makes an effort to always resist / minimal symptoms', gu: 'હંમેશા વિચારોને રોકવાનો પ્રયત્ન કરે છે', score: 0 },
+          { label: 'Tries to resist most of the time', gu: 'મોટાભાગે રોકવાનો પ્રયત્ન કરે છે', score: 1 },
+          { label: 'Makes some effort to resist', gu: 'થોડો પ્રયત્ન કરે છે', score: 2 },
+          { label: 'Yields to all obsessions with some reluctance', gu: 'રોકવાનો પ્રયત્ન કર્યા વિના વિચારોને વશ થઈ જાય છે', score: 3 },
+          { label: 'Completely and willingly yields to all obsessions', gu: 'સંપૂર્ણપણે વિચારોને આધીન થઈ જાય છે', score: 4 },
+        ],
+      },
+      {
+        q: '5. Degree of Control Over Obsessive Thoughts',
+        gu: 'અનિચ્છનીય વિચારો પર નિયંત્રણ (કાબૂ)',
+        options: [
+          { label: 'Complete control', gu: 'સંપૂર્ણ કાબૂ', score: 0 },
+          { label: 'Much control (usually able to stop/divert with effort)', gu: 'ઘણો કાબૂ, પ્રયત્નથી વિચાર રોકી શકે છે', score: 1 },
+          { label: 'Moderate control (sometimes able to stop/divert)', gu: 'મધ્યમ કાબૂ, ક્યારેક રોકી શકે છે', score: 2 },
+          { label: 'Little control (rarely successful in stopping)', gu: 'ખૂબ ઓછો કાબૂ, ભાગ્યે જ રોકી શકે છે', score: 3 },
+          { label: 'No control (experienced as completely involuntary)', gu: 'બિલકુલ કાબૂ નથી', score: 4 },
+        ],
+      },
+
+      // 1b (Excluded from total) -> Index 5
+      {
+        q: '1b. [Excluded from Total] Obsession-Free Interval (longest consecutive symptom-free waking hours/day)',
+        gu: '[કુલ સ્કોરમાં સામેલ નથી] દિવસમાં સતત કેટલા કલાક વિચારો વગર શાંતિ રહે છે',
+        excludeFromTotal: true,
+        options: [
+          { label: 'No symptoms', gu: 'કોઈ લક્ષણો નથી', score: 0 },
+          { label: 'Long (> 8 consecutive hrs/day symptom-free)', gu: '૮ કલાકથી વધુ શાંતિ રહે છે', score: 1 },
+          { label: 'Moderately long (> 3 to 8 consecutive hrs/day)', gu: '૩ થી ૮ કલાક શાંતિ રહે છે', score: 2 },
+          { label: 'Short (1 to 3 consecutive hrs/day)', gu: '૧ થી ૩ કલાક શાંતિ રહે છે', score: 3 },
+          { label: 'Extremely short (< 1 consecutive hr/day)', gu: '૧ કલાકથી પણ ઓછી શાંતિ રહે છે', score: 4 },
+        ],
+      },
+
+      // CORE COMPULSIONS (6 - 10) -> Indices 6 to 10
+      {
+        q: '6. Time Spent Performing Compulsive Behaviors',
+        gu: 'વારંવાર એકની એક ક્રિયા (Compulsions) કરવામાં જતો સમય',
+        options: [
+          { label: 'None', gu: 'બિલકુલ નહીં', score: 0 },
+          { label: 'Mild (< 1 hr/day or occasional performance)', gu: 'હળવું (દિવસમાં ૧ કલાકથી ઓછું)', score: 1 },
+          { label: 'Moderate (1 to 3 hrs/day or frequent performance)', gu: 'મધ્યમ (દિવસમાં ૧ થી ૩ કલાક)', score: 2 },
+          { label: 'Severe (> 3 and up to 8 hrs/day or very frequent)', gu: 'ગંભીર (દિવસમાં ૩ થી ૮ કલાક)', score: 3 },
+          { label: 'Extreme (> 8 hrs/day or near constant)', gu: 'અતિશય ગંભીર (૮ કલાકથી વધુ / સતત)', score: 4 },
+        ],
+      },
+      {
+        q: '7. Interference Due to Compulsive Behaviors',
+        gu: 'ક્રિયાઓને કારણે સામાજિક કે કામકાજમાં પડતી અડચણ',
+        options: [
+          { label: 'None', gu: 'કોઈ અડચણ નહીં', score: 0 },
+          { label: 'Mild (slight interference, overall performance not impaired)', gu: 'હળવી અડચણ', score: 1 },
+          { label: 'Moderate (definite interference, but still manageable)', gu: 'મધ્યમ અડચણ', score: 2 },
+          { label: 'Severe (substantial impairment in performance)', gu: 'ગંભીર અડચણ', score: 3 },
+          { label: 'Extreme (incapacitating)', gu: 'અતિશય ગંભીર, કશું જ કામ ન થઈ શકે', score: 4 },
+        ],
+      },
+      {
+        q: '8. Distress Associated with Compulsive Behavior (if prevented or during performance)',
+        gu: 'ક્રિયા કરતા રોકવામાં આવે તો થતી બેચેની / ગભરાટ',
+        options: [
+          { label: 'None', gu: 'નથી', score: 0 },
+          { label: 'Mild (only slightly anxious if prevented)', gu: 'રોકવાથી હળવો ગભરાટ થાય', score: 1 },
+          { label: 'Moderate (anxiety mounts but remains manageable)', gu: 'મધ્યમ ગભરાટ થાય પણ સહન થાય', score: 2 },
+          { label: 'Severe (prominent and very disturbing increase in anxiety)', gu: 'રોકવાથી તીવ્ર ગભરાટ થાય', score: 3 },
+          { label: 'Extreme (incapacitating anxiety from any intervention)', gu: 'રોકવાથી અસહ્ય ગભરાટ થાય', score: 4 },
+        ],
+      },
+      {
+        q: '9. Resistance Against Compulsions',
+        gu: 'ક્રિયાઓને રોકવાનો પ્રયત્ન',
+        options: [
+          { label: 'Makes an effort to always resist / minimal symptoms', gu: 'હંમેશા ક્રિયા રોકવાનો પ્રયત્ન કરે છે', score: 0 },
+          { label: 'Tries to resist most of the time', gu: 'મોટાભાગે રોકવાનો પ્રયત્ન કરે છે', score: 1 },
+          { label: 'Makes some effort to resist', gu: 'થોડો પ્રયત્ન કરે છે', score: 2 },
+          { label: 'Yields to almost all compulsions with some reluctance', gu: 'રોકવાનો પ્રયત્ન કર્યા વિના ક્રિયા કરી નાખે છે', score: 3 },
+          { label: 'Completely and willingly yields to all compulsions', gu: 'સંપૂર્ણપણે ક્રિયાઓને આધીન થઈ જાય છે', score: 4 },
+        ],
+      },
+      {
+        q: '10. Degree of Control Over Compulsive Behavior',
+        gu: 'ક્રિયાઓ પર નિયંત્રણ (કાબૂ)',
+        options: [
+          { label: 'Complete control', gu: 'સંપૂર્ણ કાબૂ', score: 0 },
+          { label: 'Much control (able to exercise voluntary control)', gu: 'ઘણો કાબૂ, ઈચ્છાથી રોકી શકે છે', score: 1 },
+          { label: 'Moderate control (can control only with difficulty)', gu: 'મધ્યમ કાબૂ, મુશ્કેલીથી રોકી શકે છે', score: 2 },
+          { label: 'Little control (must be carried to completion)', gu: 'ખૂબ ઓછો કાબૂ, ક્રિયા પૂરી કરવી જ પડે', score: 3 },
+          { label: 'No control (completely involuntary & overpowering)', gu: 'બિલકુલ કાબૂ નથી', score: 4 },
+        ],
+      },
+
+      // 6b & INVESTIGATIONAL / GLOBAL ITEMS (11 - 19) -> Excluded from 0-40 total
+      {
+        q: '6b. [Excluded from Total] Compulsion-Free Interval (longest consecutive symptom-free waking hours/day)',
+        gu: '[કુલ સ્કોરમાં સામેલ નથી] દિવસમાં સતત કેટલા કલાક ક્રિયાઓ કર્યા વગર રહી શકે છે',
+        excludeFromTotal: true,
+        options: [
+          { label: 'No symptoms', gu: 'કોઈ લક્ષણો નથી', score: 0 },
+          { label: 'Long (> 8 consecutive hrs/day symptom-free)', gu: '૮ કલાકથી વધુ ક્રિયા વગર રહે છે', score: 1 },
+          { label: 'Moderately long (> 3 to 8 consecutive hrs/day)', gu: '૩ થી ૮ કલાક ક્રિયા વગર રહે છે', score: 2 },
+          { label: 'Short (1 to 3 consecutive hrs/day)', gu: '૧ થી ૩ કલાક ક્રિયા વગર રહે છે', score: 3 },
+          { label: 'Extremely short (< 1 consecutive hr/day)', gu: '૧ કલાકથી પણ ઓછો સમય', score: 4 },
+        ],
+      },
+      {
+        q: '11. [Investigational] Insight into Obsessions and Compulsions',
+        gu: '[વધારાનો પ્રશ્ન] વિચારો અને ક્રિયાઓ અતાર્કિક હોવાની સમજ (Insight)',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - Excellent insight, fully rational', gu: 'સંપૂર્ણ સમજ છે કે આ વિચારો ખોટા/વધારાના છે', score: 0 },
+          { label: '1 - Good insight (acknowledges absurdity, lingering doubts)', gu: 'સારી સમજ છે પણ થોડી શંકા રહે છે', score: 1 },
+          { label: '2 - Fair insight (reluctantly admits unreasonable, wavers)', gu: 'મધ્યમ સમજ, અનિચ્છાએ સ્વીકારે છે', score: 2 },
+          { label: '3 - Poor insight (maintains reasonable; overvalued ideas)', gu: 'ઓછી સમજ, પોતાના વર્તનને યોગ્ય માને છે', score: 3 },
+          { label: '4 - Lacks insight, delusional conviction', gu: 'બિલકુલ સમજ નથી (Delusional)', score: 4 },
+        ],
+      },
+      {
+        q: '12. [Investigational] Avoidance',
+        gu: '[વધારાનો પ્રશ્ન] ડરના કારણે વસ્તુઓ, લોકો કે જગ્યાઓ ટાળવી (Avoidance)',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - No deliberate avoidance', gu: 'કંઈ ટાળતા નથી', score: 0 },
+          { label: '1 - Mild, minimal avoidance', gu: 'હળવું ટાળવાનું વલણ', score: 1 },
+          { label: '2 - Moderate, some avoidance clearly present', gu: 'મધ્યમ, અમુક જગ્યા કે કામ સ્પષ્ટ ટાળે છે', score: 2 },
+          { label: '3 - Severe, much avoidance prominent', gu: 'ગંભીર, ઘણી બધી બાબતો ટાળે છે', score: 3 },
+          { label: '4 - Extreme, very extensive avoidance', gu: 'અતિશય ગંભીર, લગભગ બધું જ ટાળે છે', score: 4 },
+        ],
+      },
+      {
+        q: '13. [Investigational] Degree of Indecisiveness',
+        gu: '[વધારાનો પ્રશ્ન] નાની-નાની બાબતોમાં નિર્ણય લેવામાં અસમર્થતા',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - None', gu: 'નથી', score: 0 },
+          { label: '1 - Mild (some trouble deciding about minor things)', gu: 'હળવી મુશ્કેલી', score: 1 },
+          { label: '2 - Moderate (significant trouble with routine decisions)', gu: 'મધ્યમ, સામાન્ય નિર્ણયોમાં પણ વાર લાગે', score: 2 },
+          { label: '3 - Severe (continual weighing of pros/cons on nonessentials)', gu: 'ગંભીર, સતત અવઢવમાં રહેવું', score: 3 },
+          { label: '4 - Extreme (unable to make any decisions; disabling)', gu: 'અતિશય ગંભીર, કોઈ જ નિર્ણય ન લઈ શકે', score: 4 },
+        ],
+      },
+      {
+        q: '14. [Investigational] Overvalued Sense of Responsibility',
+        gu: '[વધારાનો પ્રશ્ન] પોતાના કાબૂ બહારની ઘટનાઓ માટે પણ પોતાને જવાબદાર માનવું',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - None', gu: 'નથી', score: 0 },
+          { label: '1 - Mild (slight sense of over-responsibility on questioning)', gu: 'હળવી લાગણી', score: 1 },
+          { label: '2 - Moderate (spontaneously stated over-responsibility)', gu: 'મધ્યમ, વધુ પડતી જવાબદારીનો ભાર રાખે', score: 2 },
+          { label: '3 - Severe (deeply concerned responsible for events outside control)', gu: 'ગંભીર, અતાર્કિક રીતે પોતાને દોષી માને', score: 3 },
+          { label: '4 - Extreme (delusional sense of responsibility)', gu: 'અતિશય ગંભીર / ભ્રમણાત્મક જવાબદારી', score: 4 },
+        ],
+      },
+      {
+        q: '15. [Investigational] Pervasive Slowness / Disturbance of Inertia',
+        gu: '[વધારાનો પ્રશ્ન] રોજિંદા કામ શરૂ કરવામાં કે પૂરા કરવામાં અતિશય ધીમાપણું',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - None', gu: 'નથી', score: 0 },
+          { label: '1 - Mild (occasional delay in starting or finishing)', gu: 'હળવું ધીમાપણું', score: 1 },
+          { label: '2 - Moderate (frequent prolongation of routine activities)', gu: 'મધ્યમ, રોજિંદા કામમાં વધુ સમય લાગે', score: 2 },
+          { label: '3 - Severe (pervasive difficulty initiating/completing tasks)', gu: 'ગંભીર, કામ શરૂ કરવું ખૂબ મુશ્કેલ', score: 3 },
+          { label: '4 - Extreme (unable to start/complete tasks without full assistance)', gu: 'અતિશય ગંભીર, મદદ વગર કશું ન થઈ શકે', score: 4 },
+        ],
+      },
+      {
+        q: '16. [Investigational] Pathological Doubting',
+        gu: '[વધારાનો પ્રશ્ન] કામ પૂરું કર્યા પછી પણ પોતાની આંખો કે યાદશક્તિ પર શંકા થવી',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - None', gu: 'નથી', score: 0 },
+          { label: '1 - Mild (slight pathological doubt on questioning)', gu: 'હળવી શંકા', score: 1 },
+          { label: '2 - Moderate (bothered by significant pathological doubt)', gu: 'મધ્યમ, વારંવાર શંકા થવી', score: 2 },
+          { label: '3 - Severe (uncertainty about perceptions/memory prominent)', gu: 'ગંભીર, પોતાની ઇન્દ્રિયો પર વિશ્વાસ ન રહે', score: 3 },
+          { label: '4 - Extreme (constant uncertainty; incapacitating)', gu: 'અતિશય ગંભીર ("મારું મન મારી આંખો પર વિશ્વાસ નથી કરતું")', score: 4 },
+        ],
+      },
+      {
+        q: '17. [Global] Global Severity (Interviewer judgment of overall illness severity 0–6)',
+        gu: '[એકંદર મૂલ્યાંકન] બીમારીની એકંદર તીવ્રતા (૦ થી ૬)',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - No illness', gu: 'કોઈ બીમારી નથી', score: 0 },
+          { label: '1 - Slight, doubtful, transient; no impairment', gu: 'ખૂબ હળવી, કામકાજમાં અસર નથી', score: 1 },
+          { label: '2 - Mild symptoms, little functional impairment', gu: 'હળવા લક્ષણો', score: 2 },
+          { label: '3 - Moderate symptoms, functions with effort', gu: 'મધ્યમ લક્ષણો, મહેનતથી કામ કરે છે', score: 3 },
+          { label: '4 - Moderate-Severe symptoms, limited functioning', gu: 'મધ્યમ-ગંભીર લક્ષણો', score: 4 },
+          { label: '5 - Severe symptoms, functions mainly with assistance', gu: 'ગંભીર લક્ષણો, મદદની જરૂર પડે', score: 5 },
+          { label: '6 - Extremely severe symptoms, completely nonfunctional', gu: 'અતિશય ગંભીર લક્ષણો', score: 6 },
+        ],
+      },
+      {
+        q: '18. [Global] Global Improvement (Since initial rating 0–6)',
+        gu: '[એકંદર મૂલ્યાંકન] શરૂઆતની તપાસ પછી થયેલો સુધારો (૦ થી ૬)',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - Very much worse', gu: 'ખૂબ જ ખરાબ થયું છે', score: 0 },
+          { label: '1 - Much worse', gu: 'ઘણું ખરાબ થયું છે', score: 1 },
+          { label: '2 - Minimally worse', gu: 'થોડું ખરાબ થયું છે', score: 2 },
+          { label: '3 - No change', gu: 'કોઈ ફેરફાર નથી', score: 3 },
+          { label: '4 - Minimally improved', gu: 'થોડો સુધારો છે', score: 4 },
+          { label: '5 - Much improved', gu: 'ઘણો સુધારો છે', score: 5 },
+          { label: '6 - Very much improved', gu: 'ખૂબ જ સારો સુધારો છે', score: 6 },
+        ],
+      },
+      {
+        q: '19. [Global] Reliability of Patient Information (0–3)',
+        gu: '[એકંદર મૂલ્યાંકન] દર્દીએ આપેલી માહિતીની વિશ્વસનીયતા (૦ થી ૩)',
+        excludeFromTotal: true,
+        options: [
+          { label: '0 - Excellent (no reason to suspect unreliable)', gu: 'ઉત્તમ (સંપૂર્ણ વિશ્વસનીય)', score: 0 },
+          { label: '1 - Good (minor factors may affect reliability)', gu: 'સારી', score: 1 },
+          { label: '2 - Fair (factors definitely reduce reliability)', gu: 'મધ્યમ', score: 2 },
+          { label: '3 - Poor (very low reliability)', gu: 'નબળી (ઓછી વિશ્વસનીય)', score: 3 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 0, max: 7, level: 'Subclinical OCD (0–7)', gu: 'નહિવત / સામાન્ય', color: 'emerald', advice: 'Subclinical symptoms; routine monitoring.' },
+      { min: 8, max: 15, level: 'Mild OCD (8–15)', gu: 'હળવું OCD', color: 'yellow', advice: 'ERP (Exposure & Response Prevention) CBT +/- SSRI.' },
+      { min: 16, max: 23, level: 'Moderate OCD (16–23)', gu: 'મધ્યમ OCD', color: 'amber', advice: 'High-dose SSRI + structured CBT (ERP) recommended.' },
+      { min: 24, max: 31, level: 'Severe OCD (24–31)', gu: 'ગંભીર OCD', color: 'orange', advice: 'Intensive SSRI + ERP; monitor functional impairment.' },
+      { min: 32, max: 40, level: 'Extreme OCD (32–40)', gu: 'અતિશય ગંભીર OCD', color: 'red', advice: 'Extreme OCD; consider augmentation strategies / specialist care.' },
+    ],
+  },
 ];
