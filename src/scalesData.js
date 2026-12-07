@@ -1719,4 +1719,1115 @@ export const DEFAULT_SCALES = [
       { min: 31, max: 56, level: 'Very Severe Anxiety (>30)', gu: 'અતિશય ગંભીર ચિંતા', color: 'red', advice: 'Severe somatic & psychic anxiety; close monitoring required.' },
     ],
   },
+// ==========================================================================
+  // NICHQ Vanderbilt ADHD Assessment Scale - PARENT Informant (55 Items)
+  // ==========================================================================
+  {
+    id: 'vanderbilt_parent',
+    code: 'NICHQ-Parent',
+    name: 'NICHQ Vanderbilt ADHD Assessment Scale (Parent Informant)',
+    guName: 'બાળકો માટે ADHD મૂલ્યાંકન સ્કેલ - માતા-પિતા (Parent)',
+    category: 'Child & Adolescent',
+    guCategory: 'બાળ મનોચિકિત્સા (ADHD)',
+    maxScore: 181,
+    instruction:
+      'Rate behaviors over the past 6 months. Scores of 2 or 3 (Often / Very Often) count as positive symptoms. Subtype threshold: ≥6/9 Inattentive (Q1–9) and/or ≥6/9 Hyperactive (Q10–18) PLUS Performance impairment (4 or 5 on Q48–55).',
+    guInstruction:
+      'છેલ્લા ૬ મહિનાના બાળકના વર્તન મુજબ રેટિંગ આપો. પ્રશ્ન ૧-૪૭ માં ૨ અથવા ૩ સ્કોર પોઝિટિવ ગણાય, અને પ્રશ્ન ૪૮-૫૫ માં ૪ અથવા ૫ સ્કોર સમસ્યા દર્શાવે છે.',
+    subscaleConfig: [
+      { label: 'Inattentive (Q1–9) [≥6 positive]', gu: 'ધ્યાનનો અભાવ', start: 0, end: 8, max: 27, countGe2: true },
+      { label: 'Hyperactive/Impulsive (Q10–18) [≥6 positive]', gu: 'અતિચંચળતા', start: 9, end: 17, max: 27, countGe2: true },
+      { label: 'ODD Screen (Q19–26) [≥4 positive]', gu: 'હઠીલું વર્તન', start: 18, end: 25, max: 24, countGe2: true },
+      { label: 'Conduct Screen (Q27–40) [≥3 positive]', gu: 'વર્તન વિકાર', start: 26, end: 39, max: 42, countGe2: true },
+      { label: 'Anxiety/Depression (Q41–47) [≥3 positive]', gu: 'ચિંતા/ઉદાસી', start: 40, end: 46, max: 21, countGe2: true },
+      { label: 'Performance (Q48–55)', gu: 'પ્રદર્શન', start: 47, end: 54, max: 40 },
+    ],
+    items: [
+      // 1-9 Inattentive
+      {
+        q: '1. Does not pay attention to details or makes careless mistakes with, for example, homework',
+        gu: 'વિગતો પર ધ્યાન ન આપવું અથવા હોમવર્કમાં બેદરકારીભરી ભૂલો કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '2. Has difficulty keeping attention to what needs to be done',
+        gu: 'જે કામ કરવાનું હોય તેમાં ધ્યાન ટકાવી રાખવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '3. Does not seem to listen when spoken to directly',
+        gu: 'સીધી રીતે વાત કરવામાં આવે ત્યારે સાંભળતો ન હોય તેવું લાગવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '4. Does not follow through when given directions and fails to finish activities (not due to refusal or failure to understand)',
+        gu: 'સૂચનાઓનું પાલન ન કરવું અને કામ અધૂરું છોડી દેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '5. Has difficulty organizing tasks and activities',
+        gu: 'કામ અને પ્રવૃત્તિઓને વ્યવસ્થિત ગોઠવવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '6. Avoids, dislikes, or does not want to start tasks that require ongoing mental effort',
+        gu: 'માનસિક મહેનતવાળા કામ (જેમ કે ભણવું/હોમવર્ક) કરવાનું ટાળવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '7. Loses things necessary for tasks or activities (toys, assignments, pencils, or books)',
+        gu: 'જરૂરી વસ્તુઓ (પેન્સિલ, ચોપડી, રમકડાં) વારંવાર ખોઈ નાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '8. Is easily distracted by noises or other stimuli',
+        gu: 'આજુબાજુના અવાજ કે અન્ય વસ્તુઓથી તરત જ ધ્યાન ભટકી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '9. Is forgetful in daily activities',
+        gu: 'રોજિંદા કામકાજમાં વારંવાર ભૂલી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 10-18 Hyperactive / Impulsive
+      {
+        q: '10. Fidgets with hands or feet or squirms in seat',
+        gu: 'બેઠા-બેઠા હાથ કે પગ હલાવ્યા કરવા અથવા સળવળવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '11. Leaves seat when remaining seated is expected',
+        gu: 'જ્યાં બેસી રહેવાનું હોય (ક્લાસ/જમતી વખતે) ત્યાંથી ઊભા થઈ જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '12. Runs about or climbs too much when remaining seated is expected',
+        gu: 'અયોગ્ય સમયે ખૂબ દોડાદોડ કરવી કે ઊંચે ચડી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '13. Has difficulty playing or beginning quiet play activities',
+        gu: 'શાંતિથી બેસીને રમવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '14. Is "on the go" or often acts as if "driven by a motor"',
+        gu: 'સતત હરતા-ફરતા રહેવું જાણે અંદર મોટર ફીટ કરી હોય',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '15. Talks too much',
+        gu: 'ખૂબ જ વધારે બોલવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '16. Blurts out answers before questions have been completed',
+        gu: 'પ્રશ્ન પૂરો થાય તે પહેલાં જ જવાબ બોલી દેવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '17. Has difficulty waiting his or her turn',
+        gu: 'પોતાનો વારો આવે ત્યાં સુધી રાહ જોવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "18. Interrupts or intrudes in on others' conversations and/or activities",
+        gu: 'બીજાની વાતચીત કે રમતમાં વચ્ચે દખલ કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 19-26 Oppositional-Defiant
+      {
+        q: '19. Argues with adults',
+        gu: 'વડીલો સાથે દલીલો કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '20. Loses temper',
+        gu: 'વારંવાર ગુસ્સો ગુમાવવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "21. Actively defies or refuses to go along with adults' requests or rules",
+        gu: 'વડીલોની વાત કે નિયમો માનવાનો સ્પષ્ટ ઇનકાર કરવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '22. Deliberately annoys people',
+        gu: 'જાણીજોઈને લોકોને હેરાન કરવા',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '23. Blames others for his or her mistakes or misbehaviors',
+        gu: 'પોતાની ભૂલોનો દોષ બીજા પર નાખવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '24. Is touchy or easily annoyed by others',
+        gu: 'નાની વાતમાં જલ્દી ખિજાઈ કે ચિડાઈ જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '25. Is angry or resentful',
+        gu: 'ગુસ્સાવાળું અને નારાજ રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '26. Is spiteful and wants to get even',
+        gu: 'વેરભાવ રાખવો અને બદલો લેવાની વૃત્તિ રાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 27-40 Conduct
+      {
+        q: '27. Bullies, threatens, or intimidates others',
+        gu: 'બીજા બાળકોને ધમકાવવા કે ડરાવવા',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '28. Starts physical fights',
+        gu: 'મારામારીની શરૂઆત કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '29. Lies to get out of trouble or to avoid obligations (i.e., "cons" others)',
+        gu: 'બચવા માટે ખોટું બોલવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '30. Is truant from school (skips school) without permission',
+        gu: 'પરવાનગી વિના સ્કૂલમાંથી ભાગી જવું / ગુલ્લી મારવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '31. Is physically cruel to people',
+        gu: 'લોકો પ્રત્યે શારીરિક ક્રૂરતા દાખવવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '32. Has stolen things that have value',
+        gu: 'કિંમતી વસ્તુઓની ચોરી કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "33. Deliberately destroys others' property",
+        gu: 'જાણીજોઈને બીજાની વસ્તુઓ તોડી નાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '34. Has used a weapon that can cause serious harm (bat, knife, brick, gun)',
+        gu: 'નુકસાન પહોંચાડે તેવા હથિયાર/વસ્તુનો ઉપયોગ કરવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '35. Is physically cruel to animals',
+        gu: 'પ્રાણીઓને હેરાન કરવા કે મારવા',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '36. Has deliberately set fires to cause damage',
+        gu: 'નુકસાન કરવા જાણીજોઈને આગ લગાડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "37. Has broken into someone else's home, business, or car",
+        gu: 'બીજાના ઘર કે ગાડીમાં ઘૂસણખોરી કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '38. Has stayed out at night without permission',
+        gu: 'પરવાનગી વિના રાત્રે ઘરની બહાર રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '39. Has run away from home overnight',
+        gu: 'રાત્રે ઘરેથી ભાગી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '40. Has forced someone into sexual activity',
+        gu: 'કોઈની સાથે બળજબરીથી જાતીય વર્તન કરવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 41-47 Anxiety / Depression
+      {
+        q: '41. Is fearful, anxious, or worried',
+        gu: 'ડરેલું, ચિંતિત કે ગભરાયેલું રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '42. Is afraid to try new things for fear of making mistakes',
+        gu: 'ભૂલ થવાના ડરથી નવું કામ કરવાથી ડરવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '43. Feels worthless or inferior',
+        gu: 'પોતાની જાતને નકામી કે ઉતરતી સમજવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '44. Blames self for problems, feels guilty',
+        gu: 'સમસ્યાઓ માટે પોતાને દોષી માનવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '45. Feels lonely, unwanted, or unloved; complains that "no one loves him or her"',
+        gu: 'એકલતા લાગવી કે કોઈ પ્રેમ નથી કરતું તેવું લાગવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '46. Is sad, unhappy, or depressed',
+        gu: 'ઉદાસ અને નાખુશ રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '47. Is self-conscious or easily embarrassed',
+        gu: 'જલ્દી શરમાઈ જવું કે સંકોચ અનુભવવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 48-55 Performance (1-5)
+      {
+        q: '48. [Performance] Overall school performance',
+        gu: '[પ્રદર્શન] સ્કૂલનું એકંદર પ્રદર્શન',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '49. [Performance] Reading',
+        gu: '[પ્રદર્શન] વાંચન',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '50. [Performance] Writing',
+        gu: '[પ્રદર્શન] લેખન',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '51. [Performance] Mathematics',
+        gu: '[પ્રદર્શન] ગણિત',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '52. [Performance] Relationship with parents',
+        gu: '[પ્રદર્શન] માતા-પિતા સાથેના સંબંધો',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '53. [Performance] Relationship with siblings',
+        gu: '[પ્રદર્શન] ભાઈ-બહેન સાથેના સંબંધો',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '54. [Performance] Relationship with peers',
+        gu: '[પ્રદર્શન] મિત્રો સાથેના સંબંધો',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '55. [Performance] Participation in organized activities (e.g., teams)',
+        gu: '[પ્રદર્શન] રમતગમત/સામૂહિક પ્રવૃત્તિઓમાં ભાગ લેવો',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+    ],
+    interpretations: [
+      {
+        min: 0,
+        max: 25,
+        level: 'Below ADHD Symptom Threshold',
+        gu: 'સામાન્ય / ઓછા લક્ષણો',
+        color: 'emerald',
+        advice: 'ADHD requires ≥6/9 items scored 2 or 3 in Inattention (Q1–9) and/or Hyperactivity (Q10–18) PLUS at least one Performance score of 4 or 5 (Q48–55).',
+      },
+      {
+        min: 26,
+        max: 55,
+        level: 'Elevated ADHD / Behavioral Symptoms',
+        gu: 'ADHD લક્ષણો હાજર',
+        color: 'amber',
+        advice: 'Verify cross-setting impairment (Home + School Teacher form) per DSM-5-TR criteria.',
+      },
+      {
+        min: 56,
+        max: 181,
+        level: 'High Symptom Burden & Comorbidity Screen',
+        gu: 'તીવ્ર ADHD અને વર્તન સમસ્યા',
+        color: 'red',
+        advice: 'Check ODD (≥4/8 on Q19–26), Conduct (≥3/14 on Q27–40), and Anxiety/Depression (≥3/7 on Q41–47) screens.',
+      },
+    ],
+  },
+
+  // ==========================================================================
+  // NICHQ Vanderbilt ADHD Assessment Scale - TEACHER Informant (43 Items)
+  // ==========================================================================
+  {
+    id: 'vanderbilt_teacher',
+    code: 'NICHQ-Teacher',
+    name: 'NICHQ Vanderbilt ADHD Assessment Scale (Teacher Informant)',
+    guName: 'બાળકો માટે ADHD મૂલ્યાંકન સ્કેલ - શિક્ષક (Teacher)',
+    category: 'Child & Adolescent',
+    guCategory: 'બાળ મનોચિકિત્સા (ADHD)',
+    maxScore: 145,
+    instruction:
+      'Teacher classroom rating (Q1–35 Symptoms, Q36–43 Academic/Classroom Performance). Subtype threshold: ≥6/9 Inattentive (Q1–9) and/or ≥6/9 Hyperactive (Q10–18) PLUS Performance score 4 or 5 (Q36–43).',
+    guInstruction:
+      'શાળાના વર્ગખંડના વર્તન મુજબ શિક્ષક દ્વારા રેટિંગ (પ્રશ્ન ૧-૩૫ લક્ષણો, ૩૬-૪૩ શૈક્ષણિક અને વર્ગખંડ પ્રદર્શન).',
+    subscaleConfig: [
+      { label: 'Inattentive (Q1–9) [≥6 positive]', gu: 'ધ્યાનનો અભાવ', start: 0, end: 8, max: 27, countGe2: true },
+      { label: 'Hyperactive/Impulsive (Q10–18) [≥6 positive]', gu: 'અતિચંચળતા', start: 9, end: 17, max: 27, countGe2: true },
+      { label: 'ODD/Conduct (Q19–28) [≥3 positive]', gu: 'વર્તન વિકાર', start: 18, end: 27, max: 30, countGe2: true },
+      { label: 'Anxiety/Depression (Q29–35) [≥3 positive]', gu: 'ચિંતા/ઉદાસી', start: 28, end: 34, max: 21, countGe2: true },
+      { label: 'Performance (Q36–43)', gu: 'શાળા પ્રદર્શન', start: 35, end: 42, max: 40 },
+    ],
+    items: [
+      // 1-9 Inattentive
+      {
+        q: '1. Fails to give attention to details or makes careless mistakes in schoolwork',
+        gu: 'શાળાના કામમાં વિગતો પર ધ્યાન ન આપવું અથવા બેદરકારીભરી ભૂલો કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '2. Has difficulty sustaining attention to tasks or activities',
+        gu: 'કામ કે પ્રવૃત્તિઓમાં ધ્યાન ટકાવી રાખવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '3. Does not seem to listen when spoken to directly',
+        gu: 'સીધી રીતે વાત કરવામાં આવે ત્યારે સાંભળતો ન હોય તેવું લાગવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '4. Does not follow through on instructions and fails to finish schoolwork',
+        gu: 'સૂચનાઓનું પાલન ન કરવું અને સ્કૂલનું કામ અધૂરું છોડી દેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '5. Has difficulty organizing tasks and activities',
+        gu: 'કામ અને પ્રવૃત્તિઓને વ્યવસ્થિત ગોઠવવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '6. Avoids, dislikes, or is reluctant to engage in tasks that require sustained mental effort',
+        gu: 'સતત માનસિક મહેનતવાળા કામ કરવાનું ટાળવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '7. Loses things necessary for tasks or activities (school assignments, pencils, or books)',
+        gu: 'જરૂરી વસ્તુઓ (ચોપડી, પેન્સિલ, અસાઇનમેન્ટ) વારંવાર ખોઈ નાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '8. Is easily distracted by extraneous stimuli',
+        gu: 'બહારના અવાજ કે અન્ય વસ્તુઓથી તરત જ ધ્યાન ભટકી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '9. Is forgetful in daily activities',
+        gu: 'રોજિંદા કામકાજમાં વારંવાર ભૂલી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 10-18 Hyperactive / Impulsive
+      {
+        q: '10. Fidgets with hands or feet or squirms in seat',
+        gu: 'બેન્ચ પર બેઠા-બેઠા હાથ કે પગ હલાવ્યા કરવા અથવા સળવળવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '11. Leaves seat in classroom or in other situations in which remaining seated is expected',
+        gu: 'વર્ગખંડમાં બેસી રહેવાનું હોય ત્યારે પોતાની જગ્યાએથી ઊભા થઈ જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '12. Runs about or climbs excessively in situations in which remaining seated is expected',
+        gu: 'વર્ગખંડમાં ખૂબ દોડાદોડ કરવી કે ઊંચે ચડી જવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '13. Has difficulty playing or engaging in leisure activities quietly',
+        gu: 'શાંતિથી બેસીને પ્રવૃત્તિ કરવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '14. Is "on the go" or often acts as if "driven by a motor"',
+        gu: 'સતત હરતા-ફરતા રહેવું જાણે અંદર મોટર ફીટ કરી હોય',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '15. Talks excessively',
+        gu: 'વર્ગમાં ખૂબ જ વધારે બોલવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '16. Blurts out answers before questions have been completed',
+        gu: 'શિક્ષક પ્રશ્ન પૂરો કરે તે પહેલાં જ જવાબ બોલી દેવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '17. Has difficulty waiting in line',
+        gu: 'લાઇનમાં પોતાનો વારો આવે ત્યાં સુધી રાહ જોવામાં મુશ્કેલી પડવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '18. Interrupts or intrudes on others (e.g., butts into conversations/games)',
+        gu: 'બીજા વિદ્યાર્થીઓની વાતચીત કે રમતમાં વચ્ચે દખલ કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 19-28 ODD / Conduct
+      {
+        q: '19. Loses temper',
+        gu: 'વારંવાર ગુસ્સો ગુમાવવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "20. Actively defies or refuses to comply with adult's requests or rules",
+        gu: 'શિક્ષકની સૂચના કે શાળાના નિયમો માનવાનો સ્પષ્ટ ઇનકાર કરવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '21. Is angry or resentful',
+        gu: 'ગુસ્સાવાળું અને નારાજ રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '22. Is spiteful and vindictive',
+        gu: 'વેરભાવ રાખવો અને બદલો લેવાની વૃત્તિ રાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '23. Bullies, threatens, or intimidates others',
+        gu: 'બીજા વિદ્યાર્થીઓને ધમકાવવા કે ડરાવવા',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '24. Initiates physical fights',
+        gu: 'મારામારીની શરૂઆત કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '25. Lies to obtain goods for favors or to avoid obligations (e.g., "cons" others)',
+        gu: 'જવાબદારીમાંથી બચવા ખોટું બોલવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '26. Is physically cruel to people',
+        gu: 'લોકો પ્રત્યે શારીરિક ક્રૂરતા દાખવવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '27. Has stolen items of nontrivial value',
+        gu: 'કિંમતી વસ્તુઓની ચોરી કરવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: "28. Deliberately destroys others' property",
+        gu: 'જાણીજોઈને બીજાની કે શાળાની વસ્તુઓ તોડી નાખવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 29-35 Anxiety / Depression
+      {
+        q: '29. Is fearful, anxious, or worried',
+        gu: 'ડરેલું, ચિંતિત કે ગભરાયેલું રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '30. Is self-conscious or easily embarrassed',
+        gu: 'જલ્દી શરમાઈ જવું કે સંકોચ અનુભવવો',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '31. Is afraid to try new things for fear of making mistakes',
+        gu: 'ભૂલ થવાના ડરથી નવું કામ કરવાથી ડરવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '32. Feels worthless or inferior',
+        gu: 'પોતાની જાતને નકામી કે ઉતરતી સમજવી',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '33. Blames self for problems; feels guilty',
+        gu: 'સમસ્યાઓ માટે પોતાને દોષી માનવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '34. Feels lonely, unwanted, or unloved; complains that "no one loves him or her"',
+        gu: 'એકલતા લાગવી કે કોઈ પ્રેમ નથી કરતું તેવું લાગવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      {
+        q: '35. Is sad, unhappy, or depressed',
+        gu: 'ઉદાસ અને નાખુશ રહેવું',
+        options: [
+          { label: 'Never', gu: 'ક્યારેય નહીં', score: 0 },
+          { label: 'Occasionally', gu: 'ક્યારેક', score: 1 },
+          { label: 'Often', gu: 'વારંવાર', score: 2 },
+          { label: 'Very Often', gu: 'ખૂબ જ વારંવાર', score: 3 },
+        ],
+      },
+      // 36-43 Academic & Classroom Behavioral Performance (1-5)
+      {
+        q: '36. [Academic Performance] Reading',
+        gu: '[શૈક્ષણિક પ્રદર્શન] વાંચન',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '37. [Academic Performance] Mathematics',
+        gu: '[શૈક્ષણિક પ્રદર્શન] ગણિત',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '38. [Academic Performance] Written expression',
+        gu: '[શૈક્ષણિક પ્રદર્શન] લેખન',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '39. [Classroom Behavioral] Relationship with peers',
+        gu: '[વર્ગખંડ વર્તન] સહાધ્યાયીઓ સાથેના સંબંધો',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '40. [Classroom Behavioral] Following directions',
+        gu: '[વર્ગખંડ વર્તન] સૂચનાઓનું પાલન કરવું',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '41. [Classroom Behavioral] Disrupting class',
+        gu: '[વર્ગખંડ વર્તન] વર્ગમાં ખલેલ પહોંચાડવી',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ (ખલેલ નથી)', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '42. [Classroom Behavioral] Assignment completion',
+        gu: '[વર્ગખંડ વર્તન] અસાઇનમેન્ટ/કામ પૂર્ણ કરવું',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+      {
+        q: '43. [Classroom Behavioral] Organizational skills',
+        gu: '[વર્ગખંડ વર્તન] વ્યવસ્થિતતા',
+        options: [
+          { label: 'Excellent', gu: 'ઉત્તમ', score: 1 },
+          { label: 'Above Average', gu: 'સરેરાશથી સારું', score: 2 },
+          { label: 'Average', gu: 'સરેરાશ', score: 3 },
+          { label: 'Somewhat of a Problem', gu: 'થોડી સમસ્યા', score: 4 },
+          { label: 'Problematic', gu: 'ગંભીર સમસ્યા', score: 5 },
+        ],
+      },
+    ],
+    interpretations: [
+      {
+        min: 0,
+        max: 22,
+        level: 'Below School ADHD Threshold',
+        gu: 'સામાન્ય / ઓછા લક્ષણો',
+        color: 'emerald',
+        advice: 'Teacher ADHD screen requires ≥6/9 items scored 2 or 3 in Inattention (Q1–9) and/or Hyperactivity (Q10–18) PLUS at least one Performance score of 4 or 5 (Q36–43).',
+      },
+      {
+        min: 23,
+        max: 45,
+        level: 'Elevated Classroom ADHD Symptoms',
+        gu: 'શાળામાં ADHD લક્ષણો હાજર',
+        color: 'amber',
+        advice: 'Correlate with Parent Informant form to confirm symptoms across ≥2 settings.',
+      },
+      {
+        min: 46,
+        max: 145,
+        level: 'High Classroom Symptom & Behavioral Burden',
+        gu: 'તીવ્ર વર્ગખંડ સમસ્યા',
+        color: 'red',
+        advice: 'Check ODD/Conduct screen (≥3/10 on Q19–28) and Anxiety/Depression screen (≥3/7 on Q29–35).',
+      },
+    ],
+  },
 ];

@@ -72,3 +72,11 @@ describe("DEFAULT_SCALES", () => {
     expect(panss.subscaleConfig.at(-1)).toMatchObject({ start: 14, end: 29 });
   });
 });
+
+describe("NICHQ Vanderbilt scales", () => {
+  it.each([["vanderbilt_parent", 55], ["vanderbilt_teacher", 43]])("offers %s with %i items", (id, n) => {
+    const scale = DEFAULT_SCALES.find((s: any) => s.id === id);
+    expect(scale).toBeDefined();
+    expect(scale.items).toHaveLength(n);
+  });
+});
