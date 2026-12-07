@@ -1,26 +1,54 @@
-# Scale Seed Studio
+# 🧠 Psychiatry Clinical Scales
 
-Create src/scalesData.js and update src/App.jsx with the exact code I provide
+### Developed by a Psychiatrist, for Psychiatry Residents.
 
-This project was built with [Lovable](https://lovable.dev).
+**Assess Smarter. Score Faster. Practice Better.**
 
-**Live app**: https://scale-seed-studio.lovable.app
+A digital psychiatric assessment toolkit specifically designed for psychiatry residents, psychiatrists and mental health professionals to simplify the use of psychiatric rating scales in everyday clinical practice.
 
-## Build with Lovable
+Developed from the perspective of a psychiatry resident, this project aims to reduce the time spent searching for rating scales, manually calculating scores and referring to scoring guidelines during clinical assessments.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/73093d80-d01a-4b27-ad26-dee708d583d8).
+## ✨ Key Features
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- 📋 Multiple psychiatric rating scales in one place
+- 🌐 Bilingual support — English and Gujarati
+- 🧮 Automated score calculation
+- 📊 Severity classification and interpretation
+- 🎨 Colour-coded severity indicators
+- 🧩 Subscale scoring wherever applicable
+- 🩺 Score-based clinical guidance for clinician review
+- 📚 Designed for clinical learning and routine psychiatric assessments
 
-## Development
+## 🎯 Intended Users
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- MD and DNB Psychiatry residents
+- Consultant psychiatrists
+- Clinical psychologists
+- Mental health professionals
+- Medical students interested in psychiatry
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## 🏥 Potential Applications
+
+- Outpatient psychiatric assessments
+- Inpatient ward rounds
+- Baseline symptom severity assessment
+- Monitoring treatment response
+- Postgraduate clinical training
+- Academic discussions and case presentations
+
+## 💡 Why I Developed This Project
+
+During my psychiatry residency, I frequently encountered the need to refer to multiple psychiatric rating scales, manually calculate scores and interpret their clinical significance.
+
+This inspired me to develop a dedicated digital toolkit that brings psychiatric rating scales together in one place, with particular emphasis on accessibility for Gujarati-speaking patients and healthcare professionals.
+
+## 👨‍⚕️ Developer
+
+**Dr. Krupang Darji**  
+MBBS, MD Psychiatry
+
+Combining clinical psychiatry with digital technology to make everyday psychiatric practice simpler and more efficient.
+
+## ⚠️ Disclaimer
+
+This project is intended for educational and clinical assistance purposes. It is not a standalone diagnostic or treatment tool. Clinical decisions must be based on comprehensive psychiatric evaluation and professional judgment. Translations, scoring algorithms and clinical interpretations require verification against original instruments before clinical use.
