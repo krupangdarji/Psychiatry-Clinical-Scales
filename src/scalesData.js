@@ -1246,4 +1246,477 @@ export const DEFAULT_SCALES = [
       { min: 0, max: 9, level: 'Severe Cognitive Impairment (<10)', gu: 'ગંભીર ડિમેન્શિયા', color: 'red', advice: 'Severe dementia; safety supervision & ADL support.' },
     ],
   },
+// ==========================================================================
+  // HAM-D 17 (Hamilton Depression Rating Scale - 17 Items)
+  // ==========================================================================
+  {
+    id: 'hamd17',
+    code: 'HAM-D 17',
+    name: 'Hamilton Depression Rating Scale (17-Item)',
+    guName: 'હેમિલ્ટન ડિપ્રેશન રેટિંગ સ્કેલ-૧૭',
+    category: 'Mood & Depression',
+    guCategory: 'મૂડ અને ડિપ્રેશન',
+    maxScore: 52,
+    instruction:
+      'Clinician-rated based on structured interview for depressive symptoms over the past week.',
+    guInstruction:
+      'છેલ્લા એક અઠવાડિયાના ડિપ્રેશનના લક્ષણો મુજબ ડોક્ટર દ્વારા રેટિંગ આપવું.',
+    items: [
+      {
+        q: '1. Depressed Mood (sadness, hopeless, helpless, worthless)',
+        gu: 'ઉદાસ મૂડ (દુઃખ, નિરાશા, લાચારી, નકામા હોવાની લાગણી)',
+        options: [
+          { label: 'Absent', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Indicated only on questioning', gu: 'માત્ર પૂછવા પર જ જણાવે', score: 1 },
+          { label: 'Spontaneously reported verbally', gu: 'જાતે જ વાતચીતમાં ઉદાસી વ્યક્ત કરે', score: 2 },
+          {
+            label: 'Communicated non-verbally (facial expression, posture, voice, weeping)',
+            gu: 'ચહેરાના હાવભાવ, અવાજ કે રડવા દ્વારા દેખાય',
+            score: 3,
+          },
+          {
+            label: 'Virtually only these feeling states reported spontaneously',
+            gu: 'સતત અને માત્ર ઉદાસી/નિરાશાની જ વાતો કરે',
+            score: 4,
+          },
+        ],
+      },
+      {
+        q: '2. Feelings of Guilt',
+        gu: 'અપરાધભાવ (પોતાની જાતને દોષી માનવી)',
+        options: [
+          { label: 'Absent', gu: 'ગેરહાજર', score: 0 },
+          {
+            label: 'Self-reproach, feels he/she has let people down',
+            gu: 'પોતાની જાતને ઠપકો આપે, લોકોને નિરાશ કર્યાનું લાગે',
+            score: 1,
+          },
+          {
+            label: 'Ideas of guilt or rumination over past errors/sinful deeds',
+            gu: 'જૂની ભૂલો કે પાપ વિશે સતત વિચાર્યા કરે',
+            score: 2,
+          },
+          {
+            label: 'Present illness is a punishment; delusions of guilt',
+            gu: 'હાલની બીમારી પાપની સજા છે તેવો દ્રઢ ભ્રમ',
+            score: 3,
+          },
+          {
+            label: 'Hears accusatory/denunciatory voices or threatening hallucinations',
+            gu: 'દોષ આપતા અવાજો સંભળાવા કે ભયાનક દ્રશ્યો દેખાવા',
+            score: 4,
+          },
+        ],
+      },
+      {
+        q: '3. Suicide',
+        gu: 'આત્મહત્યાના વિચારો કે પ્રયાસ',
+        options: [
+          { label: 'Absent', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Feels life is not worth living', gu: 'જીવન જીવવા જેવું નથી તેવું લાગે', score: 1 },
+          {
+            label: 'Wishes he/she were dead or thoughts of possible death to self',
+            gu: 'મૃત્યુની ઈચ્છા થાય કે મરવાના વિચારો આવે',
+            score: 2,
+          },
+          { label: 'Ideas or gestures of suicide', gu: 'આત્મહત્યાના વિચારો કે ઈશારા/તૈયારી કરે', score: 3 },
+          {
+            label: 'Attempts at suicide (any serious attempt rates 4)',
+            gu: 'આત્મહત્યાનો પ્રયાસ કર્યો હોય',
+            score: 4,
+          },
+        ],
+      },
+      {
+        q: '4. Insomnia: Early in the Night (Initial)',
+        gu: 'રાત્રે શરૂઆતમાં ઊંઘ ન આવવી',
+        options: [
+          { label: 'No difficulty falling asleep', gu: 'ઊંઘ આવવામાં કોઈ તકલીફ નથી', score: 0 },
+          {
+            label: 'Occasional difficulty falling asleep (> 1/2 hour)',
+            gu: 'ક્યારેક ઊંઘ આવવામાં અડધો કલાકથી વધુ સમય લાગે',
+            score: 1,
+          },
+          { label: 'Nightly difficulty falling asleep', gu: 'દરરોજ રાત્રે ઊંઘ આવવામાં મુશ્કેલી પડે', score: 2 },
+        ],
+      },
+      {
+        q: '5. Insomnia: Middle of the Night',
+        gu: 'મધ્યરાત્રિએ ઊંઘ ઉડી જવી',
+        options: [
+          { label: 'No difficulty', gu: 'કોઈ તકલીફ નથી', score: 0 },
+          {
+            label: 'Restless and disturbed during the night',
+            gu: 'રાત્રે બેચેની રહે અને ઊંઘમાં ખલેલ પડે',
+            score: 1,
+          },
+          {
+            label: 'Waking during night; getting out of bed (except voiding)',
+            gu: 'રાત્રે જાગી જવું અને પથારીમાંથી ઊભા થઈ જવું',
+            score: 2,
+          },
+        ],
+      },
+      {
+        q: '6. Insomnia: Early Hours of the Morning (Terminal)',
+        gu: 'વહેલી સવારે ઊંઘ ઉડી જવી',
+        options: [
+          { label: 'No difficulty', gu: 'કોઈ તકલીફ નથી', score: 0 },
+          {
+            label: 'Waking in early hours but goes back to sleep',
+            gu: 'વહેલી સવારે જાગી જાય પણ ફરી ઊંઘ આવી જાય',
+            score: 1,
+          },
+          {
+            label: 'Unable to fall asleep again if gets out of bed',
+            gu: 'વહેલી સવારે જાગ્યા પછી ફરી બિલકુલ ઊંઘ ન આવે',
+            score: 2,
+          },
+        ],
+      },
+      {
+        q: '7. Work and Activities',
+        gu: 'કામકાજ અને પ્રવૃત્તિઓ',
+        options: [
+          { label: 'No difficulty', gu: 'કોઈ તકલીફ નથી', score: 0 },
+          {
+            label: 'Thoughts/feelings of incapacity, fatigue or weakness',
+            gu: 'કામમાં નબળાઈ, થાક કે અસમર્થતાનો અહેસાસ',
+            score: 1,
+          },
+          {
+            label: 'Loss of interest in activity/hobbies/work; has to push self',
+            gu: 'કામ કે શોખમાં રસ ઘટી જવો, પરાણે કામ કરવું પડે',
+            score: 2,
+          },
+          {
+            label: 'Decrease in actual time spent or productivity (< 3 hrs/day)',
+            gu: 'કામના સમય અને ઉત્પાદકતામાં સ્પષ્ટ ઘટાડો (< ૩ કલાક/દિવસ)',
+            score: 3,
+          },
+          {
+            label: 'Stopped working because of present illness / fails routine chores',
+            gu: 'બીમારીને કારણે કામ સંપૂર્ણ બંધ કરી દીધું છે',
+            score: 4,
+          },
+        ],
+      },
+      {
+        q: '8. Retardation (slowness of thought & speech, decreased motor activity)',
+        gu: 'માનસિક અને શારીરિક ધીમાપણું',
+        options: [
+          { label: 'Normal speech and thought', gu: 'સામાન્ય વાણી અને વિચાર', score: 0 },
+          { label: 'Slight retardation during interview', gu: 'વાતચીત દરમિયાન થોડું ધીમાપણું', score: 1 },
+          { label: 'Obvious retardation during interview', gu: 'સ્પષ્ટ રીતે ધીમે બોલવું અને વિચારવું', score: 2 },
+          { label: 'Interview difficult', gu: 'ખૂબ ધીમાપણાને કારણે વાતચીત કરવી મુશ્કેલ', score: 3 },
+          { label: 'Complete stupor', gu: 'સંપૂર્ણ સ્તબ્ધતા (Stupor)', score: 4 },
+        ],
+      },
+      {
+        q: '9. Agitation',
+        gu: 'બેચેની અને અકળામણ',
+        options: [
+          { label: 'None', gu: 'નથી', score: 0 },
+          { label: 'Fidgetiness', gu: 'હળવી અસ્વસ્થતા / સળવળાટ', score: 1 },
+          { label: 'Playing with hands, hair, etc.', gu: 'હાથ કે વાળ સાથે રમ્યા કરવું', score: 2 },
+          { label: 'Moving about, cannot sit still', gu: 'એક જગ્યાએ શાંતિથી બેસી ન શકવું', score: 3 },
+          {
+            label: 'Hand wringing, nail biting, hair-pulling, biting lips',
+            gu: 'હાથ મસળવા, નખ કરડવા, વાળ ખેંચવા કે હોઠ કરડવા',
+            score: 4,
+          },
+        ],
+      },
+      {
+        q: '10. Anxiety Psychic',
+        gu: 'માનસિક ચિંતા',
+        options: [
+          { label: 'No difficulty', gu: 'કોઈ તકલીફ નથી', score: 0 },
+          { label: 'Subjective tension and irritability', gu: 'અંદરથી તણાવ અને ચીડિયાપણું લાગવું', score: 1 },
+          { label: 'Worrying about minor matters', gu: 'નાની-નાની બાબતોમાં ચિંતા કરવી', score: 2 },
+          {
+            label: 'Apprehensive attitude apparent in face or speech',
+            gu: 'ચહેરા અને વાણી પર સ્પષ્ટ ડર અને ચિંતા દેખાય',
+            score: 3,
+          },
+          { label: 'Fears expressed without questioning', gu: 'પૂછ્યા વિના જ પોતાના ડર અને ગભરાટ વ્યક્ત કરે', score: 4 },
+        ],
+      },
+      {
+        q: '11. Anxiety Somatic (GI dry mouth/indigestion, CV palpitations, respiratory, sweating)',
+        gu: 'ચિંતાના શારીરિક લક્ષણો (ગભરામણ, ધબકારા, પરસેવો, મોં સુકાવું)',
+        options: [
+          { label: 'Absent', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Incapacitating', gu: 'અસહ્ય / કામકાજ અટકાવી દે તેવું', score: 4 },
+        ],
+      },
+      {
+        q: '12. Somatic Symptoms Gastro-Intestinal',
+        gu: 'પાચનતંત્ર સંબંધિત લક્ષણો (ભૂખ ન લાગવી, પેટ ભારે લાગવું)',
+        options: [
+          { label: 'None', gu: 'નથી', score: 0 },
+          {
+            label: 'Loss of appetite but eating without encouragement; heavy abdomen',
+            gu: 'ભૂખ ઓછી લાગે પણ કહેવા વગર જમી લે છે',
+            score: 1,
+          },
+          {
+            label: 'Difficulty eating without urging; requires laxatives/GI meds',
+            gu: 'આગ્રહ કર્યા વિના જમતા નથી; કબજિયાત/પેટની દવા લેવી પડે',
+            score: 2,
+          },
+        ],
+      },
+      {
+        q: '13. General Somatic Symptoms (heaviness in limbs/back/head, fatigability)',
+        gu: 'સામાન્ય શારીરિક લક્ષણો (હાથ-પગ કે માથું ભારે લાગવું, થાક)',
+        options: [
+          { label: 'None', gu: 'નથી', score: 0 },
+          {
+            label: 'Heaviness in limbs/back/head; backaches, headaches, fatigability',
+            gu: 'હાથ-પગ/માથું ભારે લાગવું, કમર/માથાનો દુખાવો, થાક',
+            score: 1,
+          },
+          { label: 'Any clear-cut symptom rates 2', gu: 'સ્પષ્ટ અને તીવ્ર શારીરિક થાક કે દુખાવો', score: 2 },
+        ],
+      },
+      {
+        q: '14. Genital Symptoms (loss of libido, menstrual disturbances)',
+        gu: 'જાતીય ઈચ્છામાં ઘટાડો અથવા માસિક સંબંધિત તકલીફ',
+        options: [
+          { label: 'Absent', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Severe', gu: 'ગંભીર', score: 2 },
+        ],
+      },
+      {
+        q: '15. Hypochondriasis',
+        gu: 'શારીરિક બીમારીનો વહેમ',
+        options: [
+          { label: 'Not present', gu: 'નથી', score: 0 },
+          { label: 'Self-absorption (bodily)', gu: 'શરીર પ્રત્યે વધુ પડતું ધ્યાન આપવું', score: 1 },
+          { label: 'Preoccupation with health', gu: 'તબિયતની સતત ચિંતા કર્યા કરવી', score: 2 },
+          {
+            label: 'Frequent complaints, requests for help, etc.',
+            gu: 'વારંવાર શારીરિક ફરિયાદો કરવી અને મદદ માંગવી',
+            score: 3,
+          },
+          { label: 'Hypochondriacal delusions', gu: 'ગંભીર શારીરિક બીમારી હોવાનો દ્રઢ ભ્રમ', score: 4 },
+        ],
+      },
+      {
+        q: '16. Loss of Weight',
+        gu: 'વજનમાં ઘટાડો',
+        options: [
+          { label: 'No weight loss (< 1 lb/week)', gu: 'વજનમાં ઘટાડો નથી', score: 0 },
+          {
+            label: 'Probable weight loss associated with present illness (> 1 lb/wk)',
+            gu: 'બીમારીને કારણે સંભવિત વજન ઘટાડો',
+            score: 1,
+          },
+          { label: 'Definite weight loss (> 2 lb/week)', gu: 'ચોક્કસ અને નોંધપાત્ર વજન ઘટાડો', score: 2 },
+        ],
+      },
+      {
+        q: '17. Insight',
+        gu: 'બીમારીની સમજ (Insight)',
+        options: [
+          { label: 'Acknowledges being depressed and ill', gu: 'પોતે ઉદાસ અને બીમાર હોવાનું સ્વીકારે છે', score: 0 },
+          {
+            label: 'Acknowledges illness but attributes to bad food, climate, overwork, virus',
+            gu: 'બીમારી સ્વીકારે છે પણ ખોરાક/વાતાવરણ/થાકને કારણ માને છે',
+            score: 1,
+          },
+          { label: 'Denies being ill at all', gu: 'પોતે બીમાર છે તે વાતનો સંપૂર્ણ ઇનકાર કરે છે', score: 2 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 0, max: 7, level: 'Normal / Clinical Remission', gu: 'સામાન્ય / કાબૂમાં', color: 'emerald', advice: 'Within normal range / clinical remission.' },
+      { min: 8, max: 13, level: 'Mild Depression', gu: 'હળવું ડિપ્રેશન', color: 'yellow', advice: 'Mild depressive symptoms; psychotherapy / close follow-up.' },
+      { min: 14, max: 18, level: 'Moderate Depression', gu: 'મધ્યમ ડિપ્રેશન', color: 'amber', advice: 'Moderate depression; initiate or optimize antidepressant + CBT.' },
+      { min: 19, max: 22, level: 'Severe Depression', gu: 'ગંભીર ડિપ્રેશન', color: 'orange', advice: 'Severe depression; active pharmacotherapy & suicide risk monitoring.' },
+      { min: 23, max: 52, level: 'Very Severe Depression', gu: 'અતિશય ગંભીર ડિપ્રેશન', color: 'red', advice: 'Very severe melancholic depression; evaluate for IPD / ECT.' },
+    ],
+  },
+
+  // ==========================================================================
+  // HAM-A (Hamilton Anxiety Rating Scale - 14 Items)
+  // ==========================================================================
+  {
+    id: 'hama',
+    code: 'HAM-A',
+    name: 'Hamilton Anxiety Rating Scale (14-Item)',
+    guName: 'હેમિલ્ટન ચિંતા રેટિંગ સ્કેલ-૧૪',
+    category: 'Anxiety & OCD',
+    guCategory: 'ચિંતા અને ઓસીડી',
+    maxScore: 56,
+    instruction: 'Rate each of the 14 items from 0 (Not present) to 4 (Very severe).',
+    guInstruction: 'નીચેના ૧૪ લક્ષણોને ૦ (ગેરહાજર) થી ૪ (અતિશય ગંભીર) સુધી રેટ કરો.',
+    items: [
+      {
+        q: '1. Anxious mood (Worries, anticipation of the worst, fearful anticipation, irritability)',
+        gu: 'ચિંતાતુર મૂડ (ચિંતા, ખરાબ થવાનો ડર, ચીડિયાપણું)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '2. Tension (Feelings of tension, fatigability, startle response, moved to tears easily, trembling, restlessness)',
+        gu: 'તણાવ (અકળામણ, થાક, ચોંકી જવું, જલ્દી રડી પડવું, ધ્રુજારી, બેચેની)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '3. Fears (Of dark, of strangers, of being left alone, of animals, of traffic, of crowds)',
+        gu: 'ડર / ભય (અંધારાનો, અજાણ્યા લોકોનો, એકલા રહેવાનો, ભીડ કે ટ્રાફિકનો ડર)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '4. Insomnia (Difficulty in falling asleep, broken sleep, unsatisfying sleep, nightmares)',
+        gu: 'અનિદ્રા (ઊંઘ ન આવવી, તૂટક ઊંઘ, ખરાબ સપના આવવા)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '5. Intellectual (Difficulty in concentration, poor memory)',
+        gu: 'બૌદ્ધિક/ધ્યાન તકલીફ (ધ્યાન કેન્દ્રિત ન થવું, યાદશક્તિ નબળી લાગવી)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '6. Depressed mood (Loss of interest, lack of pleasure in hobbies, depression, early waking)',
+        gu: 'ઉદાસ મૂડ (રસ ઘટી જવો, શોખમાં આનંદ ન આવવો, વહેલા જાગી જવું)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '7. Somatic - muscular (Pains and aches, twitching, stiffness, grinding of teeth, unsteady voice)',
+        gu: 'સ્નાયુઓના લક્ષણો (શરીરમાં દુખાવો, સ્નાયુ ખેંચાવા, અકડાઈ જવું, દાંત કચકચાવવા)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '8. Somatic - sensory (Tinnitus, blurring of vision, hot and cold flushes, weakness, pricking sensation)',
+        gu: 'સંવેદનાત્મક લક્ષણો (કાનમાં અવાજ આવવો, ઝાંખું દેખાવું, ગરમ-ઠંડા લવારા, ઝણઝણાટી)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '9. Cardiovascular symptoms (Tachycardia, palpitations, pain in chest, throbbing of vessels, fainting)',
+        gu: 'હૃદયના લક્ષણો (ધબકારા વધી જવા, છાતીમાં દુખાવો, ચક્કર આવવા)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '10. Respiratory symptoms (Pressure or constriction in chest, choking feelings, sighing, dyspnea)',
+        gu: 'શ્વાસના લક્ષણો (છાતીમાં ભીંસ લાગવી, ગળું રૂંધાવું, નિસાસા નાખવા, શ્વાસ ચડવો)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '11. Gastrointestinal symptoms (Difficulty swallowing, wind, abdominal pain, burning, nausea, loose bowels)',
+        gu: 'પેટના લક્ષણો (ગળવામાં તકલીફ, ગેસ, પેટમાં દુખાવો/બળતરા, ઉબકા, ઝાડા/કબજિયાત)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '12. Genitourinary symptoms (Frequency/urgency of micturition, amenorrhea, loss of libido, impotence)',
+        gu: 'પેશાબ અને જાતીય લક્ષણો (વારંવાર પેશાબ જવું, માસિકની અનિયમિતતા, જાતીય નબળાઈ)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '13. Autonomic symptoms (Dry mouth, flushing, pallor, tendency to sweat, giddiness, tension headache)',
+        gu: 'ઓટોનોમિક લક્ષણો (મોં સુકાવું, પરસેવો વળવો, ચક્કર આવવા, તણાવનો માથાનો દુખાવો)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+      {
+        q: '14. Behavior at interview (Fidgeting, restlessness, tremor of hands, furrowed brow, strained face, sighing)',
+        gu: 'ઇન્ટરવ્યૂ દરમિયાન વર્તન (બેચેની, હાથ ધ્રુજવા, કપાળ પર કરચલી, તણાવગ્રસ્ત ચહેરો)',
+        options: [
+          { label: 'Not present', gu: 'ગેરહાજર', score: 0 },
+          { label: 'Mild', gu: 'હળવું', score: 1 },
+          { label: 'Moderate', gu: 'મધ્યમ', score: 2 },
+          { label: 'Severe', gu: 'ગંભીર', score: 3 },
+          { label: 'Very severe', gu: 'અતિશય ગંભીર', score: 4 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 0, max: 17, level: 'Mild Severity (<17)', gu: 'હળવી ચિંતા', color: 'emerald', advice: 'Mild anxiety; relaxation therapy, CBT & reassurance.' },
+      { min: 18, max: 24, level: 'Mild to Moderate Severity (18–24)', gu: 'હળવી થી મધ્યમ ચિંતા', color: 'amber', advice: 'Consider SSRI/SNRI therapy and CBT.' },
+      { min: 25, max: 30, level: 'Moderate to Severe (25–30)', gu: 'મધ્યમ થી ગંભીર ચિંતા', color: 'orange', advice: 'Active pharmacotherapy + psychotherapy indicated.' },
+      { min: 31, max: 56, level: 'Very Severe Anxiety (>30)', gu: 'અતિશય ગંભીર ચિંતા', color: 'red', advice: 'Severe somatic & psychic anxiety; close monitoring required.' },
+    ],
+  },
 ];
