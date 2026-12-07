@@ -3111,4 +3111,153 @@ export const DEFAULT_SCALES = [
       { min: 32, max: 40, level: 'Extreme OCD (32–40)', gu: 'અતિશય ગંભીર OCD', color: 'red', advice: 'Extreme OCD; consider augmentation strategies / specialist care.' },
     ],
   },
+// ==========================================================================
+  // MMSE-30 (Mini-Mental State Examination - 11-Question / 30-Point Scale)
+  // ==========================================================================
+  {
+    id: 'mmse',
+    code: 'MMSE-30',
+    name: 'Mini-Mental State Examination (MMSE)',
+    guName: 'સંક્ષિપ્ત માનસિક સ્થિતિ પરીક્ષા (યાદશક્તિ સ્કેલ - MMSE)',
+    category: 'Cognition & Dementia',
+    guCategory: 'યાદશક્તિ અને ડિમેન્શિયા',
+    maxScore: 30,
+    instruction:
+      'Higher score = Better cognition. A score of 23 or lower indicates cognitive impairment. Also note Level of Consciousness (Alert / Drowsy / Stupor / Coma).',
+    guInstruction:
+      'નોંધ: વધુ સ્કોર = સારી યાદશક્તિ. ૨૩ કે તેથી ઓછો સ્કોર યાદશક્તિની નબળાઈ (Cognitive Impairment) દર્શાવે છે.',
+    subscaleConfig: [
+      { label: 'Orientation (Q1–2)', gu: 'સમય-સ્થળ ભાન', start: 0, end: 1, max: 10 },
+      { label: 'Registration (Q3)', gu: 'નોંધણી', start: 2, end: 2, max: 3 },
+      { label: 'Attention & Calculation (Q4)', gu: 'ધ્યાન અને ગણતરી', start: 3, end: 3, max: 5 },
+      { label: 'Recall (Q5)', gu: 'યાદશક્તિ', start: 4, end: 4, max: 3 },
+      { label: 'Language & Praxis (Q6–11)', gu: 'ભાષા અને સમજ', start: 5, end: 10, max: 9 },
+    ],
+    items: [
+      {
+        q: '1. Orientation to Time: What is the (year) (season) (date) (day) (month)? [1 pt each]',
+        gu: 'સમયનું ભાન: આ કયું (વર્ષ) (ઋતુ) (તારીખ) (વાર) (મહિનો) છે? [દરેકનો ૧ પોઈન્ટ]',
+        options: [
+          { label: '0 / 5 correct', gu: '૫ માંથી ૦ સાચા', score: 0 },
+          { label: '1 / 5 correct', gu: '૫ માંથી ૧ સાચો', score: 1 },
+          { label: '2 / 5 correct', gu: '૫ માંથી ૨ સાચા', score: 2 },
+          { label: '3 / 5 correct', gu: '૫ માંથી ૩ સાચા', score: 3 },
+          { label: '4 / 5 correct', gu: '૫ માંથી ૪ સાચા', score: 4 },
+          { label: '5 / 5 correct', gu: '૫ માંથી ૫ સાચા', score: 5 },
+        ],
+      },
+      {
+        q: '2. Orientation to Place: Where are we (state) (country) (town) (hospital) (floor)? [1 pt each]',
+        gu: 'સ્થળનું ભાન: આપણે કયા (રાજ્ય) (દેશ) (શહેર/ગામ) (હોસ્પિટલ) (માળ) પર છીએ? [દરેકનો ૧ પોઈન્ટ]',
+        options: [
+          { label: '0 / 5 correct', gu: '૫ માંથી ૦ સાચા', score: 0 },
+          { label: '1 / 5 correct', gu: '૫ માંથી ૧ સાચો', score: 1 },
+          { label: '2 / 5 correct', gu: '૫ માંથી ૨ સાચા', score: 2 },
+          { label: '3 / 5 correct', gu: '૫ માંથી ૩ સાચા', score: 3 },
+          { label: '4 / 5 correct', gu: '૫ માંથી ૪ સાચા', score: 4 },
+          { label: '5 / 5 correct', gu: '૫ માંથી ૫ સાચા', score: 5 },
+        ],
+      },
+      {
+        q: '3. Registration: Name 3 objects (1 sec each), then ask patient to repeat all 3 immediately',
+        gu: 'નોંધણી: ૩ વસ્તુઓના નામ બોલો (દા.ત. કેરી, ખુરશી, સિક્કો) અને દર્દીને તરત દોહરાવવા કહો',
+        options: [
+          { label: '0 / 3 repeated', gu: '૩ માંથી ૦ બોલ્યા', score: 0 },
+          { label: '1 / 3 repeated', gu: '૩ માંથી ૧ બોલ્યા', score: 1 },
+          { label: '2 / 3 repeated', gu: '૩ માંથી ૨ બોલ્યા', score: 2 },
+          { label: '3 / 3 repeated', gu: '૩ માંથી ૩ બોલ્યા', score: 3 },
+        ],
+      },
+      {
+        q: '4. Attention & Calculation: Serial 7s (93, 86, 79, 72, 65) OR spell "WORLD" backward',
+        gu: 'ધ્યાન અને ગણતરી: ૧૦૦ માંથી ૭ બાદ કરતા જાઓ (૯૩, ૮૬, ૭૯, ૭૨, ૬૫) અથવા ૫ અક્ષરનો શબ્દ ઊંધો બોલો',
+        options: [
+          { label: '0 / 5 correct', gu: '૫ માંથી ૦ સાચા', score: 0 },
+          { label: '1 / 5 correct', gu: '૫ માંથી ૧ સાચો', score: 1 },
+          { label: '2 / 5 correct', gu: '૫ માંથી ૨ સાચા', score: 2 },
+          { label: '3 / 5 correct', gu: '૫ માંથી ૩ સાચા', score: 3 },
+          { label: '4 / 5 correct', gu: '૫ માંથી ૪ સાચા', score: 4 },
+          { label: '5 / 5 correct', gu: '૫ માંથી ૫ સાચા', score: 5 },
+        ],
+      },
+      {
+        q: '5. Recall: Ask for the 3 objects repeated in Question 3',
+        gu: 'યાદશક્તિ: અગાઉ પૂછેલા ૩ શબ્દો (કેરી, ખુરશી, સિક્કો) ફરીથી યાદ કરીને કહેવા',
+        options: [
+          { label: '0 / 3 recalled', gu: '૩ માંથી ૦ યાદ આવ્યા', score: 0 },
+          { label: '1 / 3 recalled', gu: '૩ માંથી ૧ યાદ આવ્યો', score: 1 },
+          { label: '2 / 3 recalled', gu: '૩ માંથી ૨ યાદ આવ્યા', score: 2 },
+          { label: '3 / 3 recalled', gu: '૩ માંથી ૩ યાદ આવ્યા', score: 3 },
+        ],
+      },
+      {
+        q: '6. Language - Naming: Name a pencil and a watch',
+        gu: 'વસ્તુઓની ઓળખ: પેન્સિલ/પેન અને હાથઘડિયાળ બતાવીને નામ પૂછવું',
+        options: [
+          { label: '0 / 2 named', gu: '૨ માંથી ૦ ઓળખ્યા', score: 0 },
+          { label: '1 / 2 named', gu: '૨ માંથી ૧ ઓળખ્યું', score: 1 },
+          { label: '2 / 2 named', gu: '૨ માંથી ૨ ઓળખ્યા', score: 2 },
+        ],
+      },
+      {
+        q: '7. Language - Repetition: Repeat "No ifs, ands, or buts"',
+        gu: 'વાક્યનું પુનરાવર્તન: "કોઈ અગર મગર નહીં" ("No ifs, ands, or buts") બોલાવવું',
+        options: [
+          { label: '0 - Incorrect', gu: 'ખોટું', score: 0 },
+          { label: '1 - Correct', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '8. Language - 3-Stage Command: "Take a paper in your hand, fold it in half, and put it on the floor"',
+        gu: '૩ તબક્કાના આદેશનું પાલન: "કાગળ તમારા હાથમાં લો, તેને અડધો વાળો, અને જમીન પર મૂકો"',
+        options: [
+          { label: '0 / 3 stages followed', gu: '૩ માંથી ૦ સૂચના પાળી', score: 0 },
+          { label: '1 / 3 stages followed', gu: '૩ માંથી ૧ સૂચના પાળી', score: 1 },
+          { label: '2 / 3 stages followed', gu: '૩ માંથી ૨ સૂચના પાળી', score: 2 },
+          { label: '3 / 3 stages followed', gu: '૩ માંથી ૩ સૂચના પાળી', score: 3 },
+        ],
+      },
+      {
+        q: '9. Language - Reading: Read and obey "CLOSE YOUR EYES"',
+        gu: 'વાંચન: "તમારી આંખો બંધ કરો" વાંચીને તે મુજબ આંખો બંધ કરવી',
+        options: [
+          { label: '0 - Incorrect', gu: 'ખોટું', score: 0 },
+          { label: '1 - Correct', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '10. Language - Writing: Write a complete meaningful sentence',
+        gu: 'લેખન: કોઈ એક સંપૂર્ણ અર્થપૂર્ણ વાક્ય લખવું',
+        options: [
+          { label: '0 - Incorrect', gu: 'ખોટું', score: 0 },
+          { label: '1 - Correct', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '11. Visuospatial - Copying: Copy the intersecting pentagons design shown',
+        gu: 'નકલ કરવી: આપેલ બે જોડાયેલા પંચકોણની આકૃતિની નકલ કરવી',
+        options: [
+          { label: '0 - Incorrect', gu: 'ખોટું', score: 0 },
+          { label: '1 - Correct', gu: 'સાચું', score: 1 },
+        ],
+      },
+      {
+        q: '12. [Clinical Observation - Excluded from Total] Level of Consciousness',
+        gu: '[કુલ સ્કોરમાં સામેલ નથી] દર્દીની સભાનતાનું સ્તર (Level of Consciousness)',
+        excludeFromTotal: true,
+        options: [
+          { label: 'Alert', gu: 'સંપૂર્ણ સભાન (Alert)', score: 0 },
+          { label: 'Drowsy', gu: 'સુસ્ત / ઘેનમાં (Drowsy)', score: 1 },
+          { label: 'Stupor', gu: 'અર્ધબેભાન (Stupor)', score: 2 },
+          { label: 'Coma', gu: 'બેભાન (Coma)', score: 3 },
+        ],
+      },
+    ],
+    interpretations: [
+      { min: 24, max: 30, level: 'Normal Cognition (24–30)', gu: 'સામાન્ય યાદશક્તિ', color: 'emerald', advice: 'No cognitive impairment detected on MMSE.' },
+      { min: 18, max: 23, level: 'Mild Cognitive Impairment (≤23 Cutoff)', gu: 'હળવી યાદશક્તિની નબળાઈ', color: 'amber', advice: 'Score ≤23 indicates cognitive impairment; screen for depression (pseudodementia), B12/TSH, and neuroimaging.' },
+      { min: 10, max: 17, level: 'Moderate Cognitive Impairment (10–17)', gu: 'મધ્યમ ડિમેન્શિયા', color: 'orange', advice: 'Moderate cognitive impairment; evaluate for Donepezil/Memantine & caregiver education.' },
+      { min: 0, max: 9, level: 'Severe Cognitive Impairment (<10)', gu: 'ગંભીર ડિમેન્શિયા', color: 'red', advice: 'Severe cognitive impairment; safety supervision & full ADL assistance.' },
+    ],
+  },
 ];

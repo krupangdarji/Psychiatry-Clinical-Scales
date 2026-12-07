@@ -1,3 +1,3 @@
 # Current tasks
 
-No open tasks. Y-BOCS added.
+No open tasks. MMSE-30 added.

@@ -90,3 +90,13 @@ describe("Y-BOCS", () => {
     expect(counted.reduce((n: number, i: any) => n + Math.max(...i.options.map((o: any) => o.score)), 0)).toBe(40);
   });
 });
+
+describe("MMSE-30", () => {
+  it("totals 30 points from its scored items", () => {
+    const s = DEFAULT_SCALES.find((x: any) => x.id === "mmse");
+    expect(s.maxScore).toBe(30);
+    const total = s.items.filter((i: any) => !i.excludeFromTotal)
+      .reduce((n: number, i: any) => n + Math.max(...i.options.map((o: any) => o.score)), 0);
+    expect(total).toBe(30);
+  });
+});
